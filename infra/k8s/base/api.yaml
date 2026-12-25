@@ -1,0 +1,61 @@
+# The API keeps nothing in memory between requests, so the autoscaler may add and remove copies at any time.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api }
+spec:
+  selector: { matchLabels: { app: api } }
+  strategy: { rollingUpdate: { maxUnavailable: 0, maxSurge: 25% } }
+  template:
+    metadata:
+      labels: { app: api }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "9090" }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 45     # longer than DRAIN_MS plus the 25 seconds a request may take
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, seccompProfile: { type: RuntimeDefault } }
+      topologySpreadConstraints:            # one failing node or zone never takes all copies
+        - { maxSkew: 1, topologyKey: topology.kubernetes.io/zone, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: api } } }
+        - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: api } } }
+      initContainers:
+        - name: migrate                     # a database lock lets one copy do the work while the others wait
+          image: iron-azi/server
+          command: ["node", "src/migrate.js"]
+          envFrom: [{ secretRef: { name: secrets } }]
+          securityContext: &locked { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 128Mi } }
+      containers:
+        - name: api
+          image: iron-azi/server
+          ports: [{ name: http, containerPort: 3000 }, { name: ops, containerPort: 9090 }]
+          envFrom: [{ configMapRef: { name: settings } }, { secretRef: { name: secrets } }]
+          securityContext: *locked
+          resources: { requests: { cpu: 250m, memory: 192Mi }, limits: { memory: 384Mi } }
+          startupProbe: { httpGet: { path: /livez, port: ops }, periodSeconds: 1, failureThreshold: 30 }
+          livenessProbe: { httpGet: { path: /livez, port: ops }, periodSeconds: 10, timeoutSeconds: 3 }
+          readinessProbe: { httpGet: { path: /readyz, port: ops }, periodSeconds: 3, timeoutSeconds: 5, failureThreshold: 2 }
+---
+# Headless: DNS returns the address of every ready copy and nginx balances between them itself.
+apiVersion: v1
+kind: Service
+metadata: { name: api }
+spec:
+  clusterIP: None
+  selector: { app: api }
+  ports: [{ name: http, port: 3000, targetPort: http }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: api }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: api }
+  minReplicas: 2
+  maxReplicas: 20
+  metrics: [{ type: Resource, resource: { name: cpu, target: { type: Utilization, averageUtilization: 65 } } }]
+  behavior:
+    scaleUp: { stabilizationWindowSeconds: 0, policies: [{ type: Percent, value: 100, periodSeconds: 15 }, { type: Pods, value: 4, periodSeconds: 15 }], selectPolicy: Max }
+    scaleDown: { stabilizationWindowSeconds: 300, policies: [{ type: Percent, value: 50, periodSeconds: 60 }] }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: api }
+spec: { maxUnavailable: 1, selector: { matchLabels: { app: api } } }

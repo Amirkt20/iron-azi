@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.woff2 binary
+web/vendor/** linguist-vendored
+web/data/*.json linguist-generated
+web/media/coach/*.json linguist-generated -diff
+server/package-lock.json linguist-generated -diff

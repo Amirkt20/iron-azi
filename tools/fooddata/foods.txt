@@ -1,0 +1,480 @@
+# id|fa|en|aliases|cat|ref|servings (first = default)
+@نان
+sangak|نان سنگک|Sangak bread|سنگک|bread|n:252,9,52,1.4:est|کف دست=30;نان کامل=420;تکه=60
+barbari|نان بربری|Barbari bread|بربری|bread|n:268,9,55,1.6:est|کف دست=30;نان کامل=320;تکه=60
+lavash|نان لواش|Lavash|لواش|bread|n:285,9,57,1.5:est|ورق=40;کف دست=8
+taftoon|نان تافتون|Taftoon|تافتون|bread|n:275,9,56,1.6:est|کف دست=12;نان کامل=160
+flatbread|نان ترکی / فلت‌برد|Wheat flatbread|نان ترکی,نان پهن,turks brood,flatbread|bread|b:B782100|تکه=60;نان کامل=400
+pita|نان پیتا|Pita bread|پیتا,نان لبنانی,pita|bread|u:174916|عدد=60
+toast|نان تست|Toast bread|تست,نون تست,toast|bread|b:B254000|برش=28
+whitebread|نان سفید|White bread|نون سفید,wit brood,نان|bread|b:B311000|برش=35
+wholebread|نان سبوس‌دار|Wholemeal bread|نان قهوه‌ای,نان جو,نان کامل گندم,volkoren brood,bruin brood|bread|b:B111000|برش=35
+rye|نان چاودار|Rye bread|roggebrood|bread|b:B121000|برش=45
+proteinbread|نان پروتئینی|Protein bread|نان کتو|bread|b:B881100|برش=40
+baguette|نان باگت|Baguette|باگت,stokbrood|bread|b:B781200|تکه=60;عدد=250
+bun|نان همبرگری / گرد|Bread roll|نان ساندویچی,broodje,bolletje|bread|b:B511000|عدد=55
+croissant|کروسان|Croissant|کراسان|bread|b:D771600|عدد=50
+tortilla|نان تورتیلا|Tortilla wrap|تورتیلا,رپ,wrap|bread|b:B783012|عدد=62
+beschuit|بیسکوییت هلندی (بسخاوت)|Dutch rusk|beschuit,سوخاری|bread|b:D026000|عدد=10
+crispbread|کراکر سبک|Crispbread|cracker,کراکر رژیمی|bread|n:365,10,68,2.5:est|عدد=10
+@برنج، پاستا و غلات
+chelo|چلو (برنج آبکش با روغن)|Persian steamed rice with oil|برنج,پلو,چلو,rice|rice|r:chelo|پرس=300;کفگیر=80;قاشق غذاخوری=18
+kateh|کته|Kateh rice|برنج کته|rice|r:kateh|پرس=300;کفگیر=80;قاشق غذاخوری=18
+plainrice|برنج ساده بدون روغن|Plain boiled rice|برنج سفید,برنج آب‌پز,white rice|rice|b:C359032|کفگیر=80;لیوان=160;قاشق غذاخوری=18
+tahdig_nan|ته‌دیگ نان|Bread tahdig|ته دیگ,ته‌دیگ|rice|r:tahdig_nan|تکه=35
+tahdig_sib|ته‌دیگ سیب‌زمینی|Potato tahdig|ته دیگ سیب زمینی|rice|r:tahdig_sib|تکه=40
+pasta|پاستا / ماکارونی ساده آب‌پز|Boiled pasta|پاستا,اسپاگتی ساده|rice|b:E401032|پرس=220;لیوان=140
+noodle|نودل آب‌پز|Boiled noodles|نودل,noodles|rice|b:E432032|پرس=220
+instantnoodle|نودل آماده (بسته‌ای)|Instant noodles|اندومی,نودلیت,indomie|rice|n:455,9,62,19:est|بسته=75
+bulgur|بلغور آب‌پز|Boiled bulgur|بلغور|rice|b:C119132|قاشق غذاخوری=20;لیوان=180
+couscous|کوسکوس|Couscous|couscous|rice|b:C119232|قاشق غذاخوری=18;لیوان=160
+quinoa|کینوا آب‌پز|Boiled quinoa|کینوا|rice|b:C118032|قاشق غذاخوری=18;لیوان=185
+oats|جو دوسر خشک|Oat flakes|جو پرک,اوتمیل,havermout,oatmeal|rice|b:C133000|قاشق غذاخوری=10;پیاله=40
+oatmeal|اوتمیل پخته با شیر|Oatmeal with milk|اوتمیل با شیر,پوره جو,havermoutpap|rice|n:95,4,13,2.9:est|کاسه=250
+muesli|گرانولا / موسلی|Crunchy muesli|گرانولا,موسلی,granola,cruesli|rice|b:C514200|پیاله=45;قاشق غذاخوری=12
+cornflakes|کورن فلکس|Cornflakes|کرنفلکس,cereal|rice|b:C515400|پیاله=30
+flour|آرد گندم|Wheat flour|آرد|rice|b:C214100|قاشق غذاخوری=10;لیوان=125
+corn|ذرت (بلال) پخته|Boiled corn|ذرت,بلال,ذرت مکزیکی,maïs|veg|b:C341032|عدد=150;لیوان=160
+@پلوهای مخلوط
+zereshkpolo|زرشک پلو (بدون مرغ)|Barberry rice|زرشک پلو|rice|r:zereshk_polo|پرس=300;کفگیر=80
+zereshkpolomorgh|زرشک پلو با مرغ|Barberry rice with chicken|زرشک پلو با مرغ,زرشک پلو مرغ,چلو مرغ,پلو مرغ|rice|n:187,9.5,23,6.3:recipe|پرس=500
+loobiapolo|لوبیا پلو|Green bean rice|لوبیاپلو|rice|r:loobia_polo|پرس=400;کفگیر=90
+estamboli|استانبولی پلو|Estamboli rice|استامبولی,دمی گوجه,دم‌پختک گوجه|rice|r:estamboli|پرس=400;کفگیر=90
+adaspolo|عدس پلو|Lentil rice|عدس‌پلو|rice|r:adas_polo|پرس=350;کفگیر=85
+sabzipolo|سبزی پلو|Herb rice|سبزی‌پلو|rice|r:sabzi_polo|پرس=300;کفگیر=80
+sabzipolomahi|سبزی پلو با ماهی|Herb rice with fish|سبزی پلو ماهی,سبزی‌پلو با ماهی|rice|n:178,9.5,21,6.2:recipe|پرس=480
+baghalipolo|باقالی پلو|Dill & fava rice|باقالی‌پلو,باقالا پلو|rice|r:baghali_polo|پرس=300;کفگیر=80
+baghalimahiche|باقالی پلو با ماهیچه|Dill rice with lamb shank|باقالی پلو ماهیچه,باقالی پلو با گوشت,باقالی‌پلو با ماهیچه|rice|n:192,11,19,8:recipe|پرس=500
+kalampolo|کلم پلو|Cabbage rice with meatballs|کلم‌پلو|rice|r:kalam_polo|پرس=400
+albaloopolo|آلبالو پلو|Sour cherry rice|آلبالوپلو|rice|r:albaloo_polo|پرس=350
+shirinpolo|شیرین پلو / مرصع پلو|Jewelled sweet rice|مرصع پلو,جواهر پلو|rice|r:shirin_polo|پرس=350
+tahchin|ته‌چین مرغ|Chicken tahchin|ته چین,تهچین|rice|r:tahchin|برش=250;پرس=400
+gheymehnesar|قیمه نثار|Gheymeh nesar|قیمه نثار قزوین|rice|r:gheymeh_nesar|پرس=400
+macaroni|ماکارونی ایرانی با گوشت|Persian spaghetti|ماکارونی,اسپاگتی گوشت|rice|r:macaroni|پرس=350;کفگیر=100
+@خورش
+ghormeh|خورش قورمه سبزی|Ghormeh sabzi stew|قورمه سبزی,قرمه سبزی,قورمه‌سبزی,قرمه‌سبزی|stew|r:ghormeh_sabzi|پرس=260;ملاقه=130
+gheymeh|خورش قیمه|Gheymeh stew|قیمه|stew|r:gheymeh|پرس=240;ملاقه=130
+fesenjan|خورش فسنجان|Fesenjan|فسنجون,فسنجان|stew|r:fesenjan|پرس=230;ملاقه=130
+bademjan|خورش بادمجان|Eggplant stew|بادمجون,خورشت بادمجان|stew|r:bademjan|پرس=260;ملاقه=130
+gheymehbademjan|قیمه بادمجان|Gheymeh with eggplant|قیمه بادمجون|stew|r:gheymeh_bademjan|پرس=260;ملاقه=130
+karafs|خورش کرفس|Celery stew|خورشت کرفس|stew|r:karafs|پرس=260;ملاقه=130
+bamieh|خورش بامیه|Okra stew|خورشت بامیه,بامیه (خورش)|stew|r:bamieh|پرس=260;ملاقه=130
+alooesfenaj|خورش آلو اسفناج|Spinach & plum stew|آلو اسفناج,اسفناج آلو|stew|r:alooesfenaj|پرس=260;ملاقه=130
+kadoo|خورش کدو|Courgette stew|خورشت کدو,مسمای کدو|stew|r:kadoo|پرس=260;ملاقه=130
+khoreshmorgh|خورش مرغ|Chicken stew|خورشت مرغ,مرغ سس‌دار,مرغ قرمز|stew|r:khoresh_morgh|تکه=190;پرس=260
+chelogh|چلو قورمه سبزی (یک پرس کامل)|Rice with ghormeh sabzi|چلو قورمه سبزی,برنج و قورمه سبزی,چلو خورش قورمه سبزی,چلوخورشت قورمه|rice|n:159,6,20,5.8:recipe|پرس=560
+chelogheymeh|چلو قیمه (یک پرس کامل)|Rice with gheymeh|چلو قیمه,برنج و قیمه,چلو خورش قیمه|rice|n:172,6.3,22.5,6.3:recipe|پرس=540
+ghalieh|قلیه ماهی|Ghalieh mahi|قلیه ماهی,قلیه,قلیه میگو|stew|n:118,11,4.5,6.2:recipe|پرس=260;ملاقه=130
+meygoopolo|میگو پلو|Shrimp rice|میگوپلو|rice|n:165,7.5,22,5.2:recipe|پرس=400
+reshtepolo|رشته پلو|Noodle rice|رشته‌پلو|rice|n:192,4.6,30.5,5.6:recipe|پرس=350
+khorakmorgh|خوراک مرغ و سبزیجات|Braised chicken & vegetables|خوراک مرغ,مرغ آب‌پز با هویج,مرغ و سبزیجات|stew|n:112,12.5,4.5,4.9:recipe|پرس=350
+khorakgoosht|خوراک گوشت و سیب‌زمینی|Beef & potato stew|خوراک گوشت,تاس کباب,تاس‌کباب|stew|n:118,9.5,7.5,5.5:recipe|پرس=350
+stroganoff|بیف استروگانف|Beef stroganoff|بیف استراگانف,استروگانف|stew|n:172,12,6,11.2:est|پرس=300
+eshkeneh|اشکنه|Eshkeneh|کالجوش|soup|n:68,3.2,6,3.5:recipe|کاسه=350
+soupmushroom|سوپ قارچ خامه‌ای|Cream of mushroom soup|سوپ قارچ|soup|n:62,1.8,4.5,4.2:est|کاسه=280
+abgoosht|آبگوشت / دیزی|Abgoosht (dizi)|دیزی,آبگوشت|soup|r:abgoosht|کاسه=550
+@آش و سوپ
+ashreshteh|آش رشته|Ash reshteh|آش|soup|r:ash_reshteh|کاسه=380;ملاقه=120
+ashjo|آش جو|Barley ash||soup|r:ash_jo|کاسه=350
+ashdoogh|آش دوغ / آش ماست|Yogurt ash|آش ماست|soup|r:ash_doogh|کاسه=350
+ashanar|آش انار|Pomegranate ash||soup|r:ash_anar|کاسه=350
+haleem|حلیم|Haleem|هلیم,حلیم گندم,حلیم بوقلمون|soup|r:haleem|کاسه=300
+haleembademjan|حلیم بادمجان|Eggplant haleem|حلیم بادمجون|soup|r:haleem_bademjan|پیاله=200
+adasi|عدسی|Persian lentil soup|خوراک عدس|soup|r:adasi|کاسه=280;پیاله=200
+loobiakhorak|خوراک لوبیا چیتی|Pinto bean stew|لوبیا چیتی,خوراک لوبیا,لوبیا گرم|soup|r:loobia|کاسه=280;پیاله=200
+soupjo|سوپ جو سفید|Creamy barley soup|سوپ جو,سوپ شیر|soup|r:soup_jo|کاسه=280
+soupchicken|سوپ مرغ و سبزیجات|Chicken soup|سوپ مرغ,سوپ,kippensoep|soup|b:X4A1020|کاسه=300
+soupveg|سوپ سبزیجات|Vegetable soup|groentesoep|soup|b:X462623|کاسه=300
+souptomato|سوپ گوجه|Tomato soup|tomatensoep|soup|b:X445213|کاسه=300
+souplentil|سوپ عدس (شوربا)|Lentil soup|مرجمک,linzensoep,mercimek|soup|b:X4A8070|کاسه=300
+kalepache|کله‌پاچه|Kalleh pacheh|کله پاچه,کله‌پاچه|soup|n:178,15.5,1,12.5:est|پرس=350
+sirabi|سیرابی|Tripe soup|سیراب شیردون|soup|n:92,13,1,4:est|کاسه=300
+@کباب، گوشت و مرغ
+koobideh|کباب کوبیده|Koobideh kebab|کوبیده,کباب|kebab|n:245,19,2.4,17.8:recipe|سیخ=110
+chelokabab|چلوکباب کوبیده (یک پرس، دو سیخ)|Rice with two koobideh|چلوکباب,چلو کباب,چلو کباب کوبیده,چلوکباب کوبیده|kebab|n:203,10,19.5,9.4:recipe|پرس=540
+joojeh|جوجه کباب|Joojeh kebab|جوجه,جوجه‌کباب|kebab|n:168,28,0.8,5.8:recipe|سیخ=170
+chelojoojeh|چلو جوجه کباب (یک پرس)|Rice with joojeh|چلو جوجه,چلوجوجه|kebab|n:172,12,21,4.4:recipe|پرس=490
+barg|کباب برگ|Barg kebab|برگ|kebab|n:205,27,0.8,10.5:recipe|سیخ=140
+soltani|چلوکباب سلطانی (یک پرس)|Soltani platter|سلطانی|kebab|n:206,13,17.5,9.2:recipe|پرس=590
+chenjeh|کباب چنجه|Chenjeh kebab|چنجه,کباب گوشت|kebab|n:220,26,0.8,12.5:recipe|سیخ=140
+shishlik|شیشلیک|Lamb chop kebab|شیشلیک شاندیز|kebab|b:U727172|سیخ=180
+tabei|کباب تابه‌ای|Pan kebab|کباب تابه ای,کباب ماهیتابه‌ای|kebab|n:226,18,3.5,15.6:recipe|پرس=170
+mahiche|ماهیچه پخته|Braised lamb shank|ماهیچه گوسفندی,lamsschenkel|meat|n:215,28,1,11:est|عدد=180
+beefsteak|استیک گوساله|Beef steak|استیک,biefstuk,steak|meat|b:Y134022|عدد=150
+beefmince|گوشت چرخ‌کرده پخته|Cooked beef mince|گوشت چرخ کرده,گوشت چرخی,gehakt|meat|b:U010132|قاشق غذاخوری=20;پرس=100
+beefstew|گوشت خورشتی پخته|Stewed beef|گوشت گوساله,گوشت قرمز,گوشت|meat|n:200,30,0,8.5:est|تکه=35;پرس=100
+lambstew|گوشت گوسفندی پخته|Stewed lamb|گوشت گوسفند,lamsvlees|meat|n:250,26,0,16:est|تکه=35;پرس=100
+liver|جگر کبابی|Grilled liver|جگر,دل و جگر,lever|meat|b:Y173113|سیخ=45;پرس=130
+chickenbreast|سینه مرغ گریل|Grilled chicken breast|سینه مرغ,فیله مرغ,مرغ گریل,kipfilet|meat|b:Y562032|عدد=150;پرس=150
+chickenboiled|سینه مرغ آب‌پز|Boiled chicken breast|مرغ آب پز,مرغ آبپز,مرغ پخته|meat|b:V416132|عدد=140
+chickenthigh|ران مرغ با پوست (گریل)|Chicken thigh with skin|ران مرغ,مرغ,مرغ سرخ‌کرده,kippenpoot|meat|b:V4A5172|عدد=110
+chickenwing|بال مرغ گریل|Grilled chicken wings|بال,بال مرغ,کتف و بال|meat|b:V417172|عدد=35
+turkeybreast|سینه بوقلمون|Turkey breast|بوقلمون,kalkoenfilet|meat|b:V486172|پرس=120
+nugget|ناگت مرغ|Chicken nuggets|ناگت,kipnuggets|meat|n:270,14,17,16:est|عدد=20
+schnitzel|شنیسل مرغ|Chicken schnitzel|شنیسل,فیله سوخاری,مرغ سوخاری|meat|n:240,19,13,12.5:est|عدد=150
+sausage|سوسیس|Sausage|هات داگ خالی,worst|meat|n:290,12,3,26:est|عدد=50
+kalbas|کالباس|Cold cuts|کالباس مرغ,کالباس گوشت,vleeswaren|meat|n:240,13,4,19:est|ورق=15
+salami|سالامی|Salami|سالامی|meat|b:W145000|ورق=8
+ham|ژامبون|Ham|ham,ژامبون بوقلمون,ژامبون مرغ|meat|n:112,19,1.2,3.4:est|ورق=18
+meatball|کوفته قلقلی|Meatballs|قلقلی,gehaktbal,میت‌بال|meat|b:Y036122|عدد=30
+@ماهی و دریایی
+salmon|ماهی سالمون پخته|Cooked salmon|سالمون,سالمن,ماهی قزل‌آلای سالمون,zalm|sea|n:206,22.5,0,12.8:est|فیله=140
+salmonsmoked|سالمون دودی|Smoked salmon|gerookte zalm|sea|b:T410600|ورق=25
+trout|قزل‌آلا|Trout|قزل الا,ماهی قزل|sea|n:168,23.5,0,8:est|عدد=200
+whitefish|ماهی سفید (گریل)|White fish|ماهی,فیله ماهی,کاد,kabeljauw,cod|sea|n:102,22.5,0,1.2:est|فیله=150
+fishfried|ماهی سرخ‌شده|Fried fish|ماهی سرخ کرده,ماهی سوخاری|sea|n:215,18,8,12.5:est|فیله=150
+tunaoil|تن ماهی در روغن (آبکش)|Tuna in oil, drained|تن ماهی,تن,تون ماهی|sea|n:195,28,0,9:est|قوطی=120;قاشق غذاخوری=20
+tunawater|تن ماهی در آب|Tuna in water|تن رژیمی,tonijn|sea|n:112,25.5,0,0.9:est|قوطی=112;قاشق غذاخوری=20
+shrimp|میگو آب‌پز / گریل|Shrimp|میگو,garnalen|sea|b:T753132|عدد=8;پرس=120
+shrimpfried|میگو سوخاری|Fried shrimp|میگو سوخاری|sea|n:242,17,14,13:est|عدد=18;پرس=150
+herring|شاه‌ماهی هلندی (هارینگ)|Dutch herring|haring,هارینگ,maatje|sea|b:T103100|عدد=75
+kibbeling|کیبلینگ|Kibbeling|kibbeling,ماهی سوخاری هلندی|sea|n:225,14,14,12.5:est|پرس=200
+fishsticks|فیش‌استیک|Fish fingers|vissticks|sea|b:T930182|عدد=28
+sushi|سوشی|Sushi|سوشی,sushi,ماکی|world|b:Y627112|تکه=28;پرس=230
+@تخم‌مرغ و کوکو
+eggboiled|تخم‌مرغ آب‌پز|Boiled egg|تخم مرغ آبپز,تخم مرغ,تخم‌مرغ,ei,egg|egg|b:Y740162|عدد=52
+eggfried|نیمرو|Fried egg|نیمرو,تخم مرغ نیمرو,تخم‌مرغ سرخ‌شده|egg|b:Y710142|عدد=50
+eggscramble|خاگینه / تخم‌مرغ هم‌زده|Scrambled eggs|خاگینه,اسکرامبل|egg|b:Y720143|پرس=120
+eggwhite|سفیده تخم‌مرغ|Egg white|سفیده|egg|b:E113100|عدد=33
+omlet|املت گوجه ایرانی|Persian tomato omelette|املت,املت گوجه|egg|r:omlet|پرس=260
+kukusabzi|کوکو سبزی|Kuku sabzi|کوکو|egg|r:kuku_sabzi|برش=90
+kukusib|کوکو سیب‌زمینی|Potato kuku|کوکو سیب زمینی|egg|r:kuku_sib|عدد=70
+kotlet|کتلت|Persian cutlet|کتلت گوشت|egg|r:kotlet|عدد=70
+shami|شامی|Shami|شامی کباب,شامی پوک|egg|r:shami|عدد=60
+koofteh|کوفته برنجی / تبریزی|Persian koofteh|کوفته,کوفته تبریزی|stew|r:koofteh|عدد=250
+dolmehmo|دلمه برگ مو|Stuffed vine leaves|دلمه,دلمه برگ|stew|r:dolmeh_mo|عدد=30
+dolmehfelfel|دلمه فلفل / بادمجان|Stuffed peppers|دلمه فلفل,دلمه بادمجان,دلمه گوجه|stew|r:dolmeh_felfel|عدد=220
+vavishka|واویشکا جگر مرغ|Vavishka|واویشکا|egg|r:vavishka|پرس=250
+jaghoor|جغور بغور|Jaghoor baghoor|جغول بغول|egg|r:jaghoor|پرس=220
+@پیش‌غذا و سالاد
+nargesi|نرگسی اسفناج|Spinach & eggs|نرگسی,اسفناج و تخم مرغ|egg|n:118,7,2.5,8.8:recipe|پرس=250
+yatimcheh|یتیمچه|Yatimcheh|یتیمچه بادمجان|starter|n:88,1.4,5.2,6.6:recipe|پیاله=200
+mirza|میرزا قاسمی|Mirza ghasemi|میرزاقاسمی|starter|r:mirza|پیاله=200;قاشق غذاخوری=25
+kashkbademjan|کشک بادمجان|Kashk-e bademjan|کشک بادمجون,کشک و بادمجان|starter|r:kashk_bademjan|پیاله=200;قاشق غذاخوری=25
+shirazi|سالاد شیرازی|Shirazi salad|سالاد شیرازی|salad|r:salad_shirazi|پیاله=180
+greensalad|سالاد فصل بدون سس|Garden salad, no dressing|سالاد,سالاد فصل,کاهو سکنجبین,salade|salad|n:18,1.2,2.4,0.2:est|پیاله=120;بشقاب=250
+olivieh|سالاد الویه|Olivier salad|الویه,اولویه|salad|r:olivieh|پیاله=180;قاشق غذاخوری=30
+caesar|سالاد سزار با مرغ|Chicken Caesar salad|سزار,سالاد سزار|salad|n:150,10,6,9.8:est|بشقاب=350
+greeksalad|سالاد یونانی|Greek salad|یونانی|salad|b:X203850|بشقاب=300
+tunasalad|سالاد تن ماهی|Tuna salad|سالاد تن|salad|n:120,10,4,7:est|بشقاب=300
+macaronisalad|سالاد ماکارونی|Macaroni salad|سالاد پاستا,pastasalade|salad|n:205,5,20,11.5:est|پیاله=180
+mastkhiar|ماست و خیار|Yogurt & cucumber|ماست خیار,ماست‌وخیار|starter|r:mast_khiar|پیاله=180
+borani|بورانی اسفناج|Spinach borani|بورانی|starter|r:borani|پیاله=180
+mastmusir|ماست موسیر|Shallot yogurt|موسیر|starter|n:112,6,6,7:est|پیاله=100;قاشق غذاخوری=25
+hummus|حمص|Hummus|هوموس,hummus|starter|b:H960000|قاشق غذاخوری=25
+torshi|ترشی|Pickled vegetables|ترشی مخلوط,سیر ترشی|starter|n:28,1.2,4.5,0.3:est|قاشق غذاخوری=25
+khiarshoor|خیارشور|Pickled cucumber|خیار شور,augurk|starter|n:14,0.8,1.8,0.2:est|عدد=35
+zeytoon|زیتون سبز|Green olives|زیتون,olijven|starter|b:H510802|عدد=4
+zeytoonparvardeh|زیتون پرورده|Marinated olives with walnut|زیتون پرورده|starter|n:255,3,9,23:est|قاشق غذاخوری=30
+paneersabzi|نان و پنیر و سبزی|Bread, cheese & herbs|نون پنیر سبزی,نان و پنیر,نون و پنیر,نون پنیر|starter|n:235,10.5,29,8.3:recipe|لقمه=35;پرس=130
+@فست‌فود
+pizzamix|پیتزا مخلوط ایرانی|Persian mixed pizza|پیتزا,پیتزا مخلوط,پیتزا مخصوص,pizza|fast|r:makhloot_pizza|برش=110;عدد=650
+pizzamargherita|پیتزا مارگاریتا|Pizza margherita|مارگاریتا,پیتزا پنیر|fast|b:X912033|برش=95;عدد=400
+pizzapepperoni|پیتزا پپرونی|Pepperoni pizza|پپرونی,پیتزا سالامی|fast|b:X914133|برش=100;عدد=430
+pizzachicken|پیتزا مرغ و قارچ|Chicken & mushroom pizza|پیتزا مرغ,پیتزا سبزیجات|fast|n:225,12,23,9.3:est|برش=100;عدد=450
+burgerhome|همبرگر ساده|Hamburger|همبرگر,برگر,burger|fast|n:250,13.5,25,10.7:est|عدد=200
+cheeseburgerhome|چیزبرگر|Cheeseburger|چیز برگر,چیزبرگر|fast|n:265,14.5,23,13:est|عدد=220
+doubleburger|دوبل برگر|Double burger|دبل برگر,دوبل چیزبرگر|fast|b:Y911360|عدد=300
+burgerpatty|همبرگر خام سرخ‌شده (بدون نان)|Fried burger patty|برگر بدون نان,گوشت همبرگر|fast|n:262,19,4,19:est|عدد=90
+hotdog|هات‌داگ|Hot dog|هات داگ,ساندویچ هات داگ|fast|b:Y021512|عدد=170
+sandwichkalbas|ساندویچ کالباس / ژامبون|Cold cut sandwich|ساندویچ کالباس,ساندویچ ژامبون,ساندویچ|fast|n:240,10.5,27,9.8:est|عدد=230
+bandari|ساندویچ بندری|Bandari sandwich|بندری,سوسیس بندری|fast|r:bandari|عدد=330
+felafel|ساندویچ فلافل|Falafel sandwich|فلافل,ساندویچ فلافل|fast|n:205,6.8,25,8.6:est|عدد=280
+felafelball|فلافل (دانه‌ای)|Falafel balls|فلافل خالی|fast|b:Y9A1050|عدد=22
+sambooseh|سمبوسه|Samosa|سمبوسه,سمبوسه گوشت|fast|n:275,7,29,14.5:est|عدد=70
+pirashki|پیراشکی گوشت|Meat piroshki|پیراشکی|fast|n:310,9.5,33,15.5:est|عدد=110
+ashmasht|ذرت مکزیکی با سس|Mexican street corn|ذرت مکزیکی|fast|n:140,3.5,18,6:est|لیوان=220
+friesplain|سیب‌زمینی سرخ‌کرده|French fries|سیب زمینی سرخ کرده,سیب زمینی سرخ شده,سیب‌زمینی سرخ‌شده,فرنچ فرایز,patat,friet,fries|fast|n:263,3.4,32,13.5:label|پرس=150
+friesbaked|سیب‌زمینی تنوری / ایرفرایر|Oven fries|سیب زمینی ایرفرایر,سیب زمینی تنوری,ovenfriet|fast|b:K130262|پرس=150
+kfry|مرغ سوخاری کنتاکی|Fried chicken pieces|مرغ کنتاکی,سوخاری,کنتاکی,fried chicken|fast|u:170756|تکه=120
+donersand|ساندویچ کباب ترکی (دونر)|Doner sandwich|کباب ترکی,دونر,دنر,دونر کباب,broodje döner,doner,broodje kebab,شاورما,shoarma,shawarma|fast|n:215,11.5,19,10.4:label|عدد=350
+durum|دورُم دونر (رپ)|Doner wrap|دوروم,dürüm,durum|fast|n:210,11.5,19,9.7:est|عدد=360
+kapsalon|کاپسالون|Kapsalon|کاپسالون,kapsalon|dutch|n:220,9.5,14,14:label|ظرف متوسط=550;ظرف کوچک=350
+lahmacun|لاهماجون (پیتزا ترکی)|Lahmacun|پیتزا ترکی,turkse pizza,لاهماجون|fast|n:225,9.5,29,7.8:est|عدد=150;با دونر و سالاد=320
+subwayavg|ساندویچ ساب‌وی (میانگین، با پنیر و سس)|Subway sandwich, average|ساب وی,ساب‌وی,سابوی,ساندویچ ساب وی,ساندویچ ساب‌وی,subway|subway|p:380,225,20,45,13:brand|۱۵ سانتی=225;۳۰ سانتی=450
+subwaybmt|ساب‌وی ایتالین BMT|Subway Italian B.M.T.|ساب وی بی ام تی,italian bmt,bmt|subway|p:414,226,21.7,46,17:brand|۱۵ سانتی=226;۳۰ سانتی=452
+subwayteriyaki|ساب‌وی مرغ تریاکی|Subway Chicken Teriyaki|ساب وی تریاکی,chicken teriyaki|subway|p:309,231,23,44,4:brand|۱۵ سانتی=231;۳۰ سانتی=462
+subwaytuna|ساب‌وی تن ماهی|Subway Tuna|ساب وی تن,subway tonijn|subway|p:357,233,20,37,14:brand|۱۵ سانتی=233;۳۰ سانتی=466
+subwaysteak|ساب‌وی استیک و پنیر|Subway Steak & Cheese|ساب وی استیک,steak and cheese|subway|p:303,219,20,39,7.2:brand|۱۵ سانتی=219;۳۰ سانتی=438
+subwaychicken|ساب‌وی فیله مرغ|Subway Chicken Fillet|ساب وی مرغ,subway kipfilet|subway|p:288,219,22.4,45.5,3:brand|۱۵ سانتی=219;۳۰ سانتی=438
+subwaymelt|ساب‌وی ملت|Subway Melt|subway melt|subway|p:376,249,28,46.3,10:brand|۱۵ سانتی=249;۳۰ سانتی=498
+subwayspicy|ساب‌وی اسپایسی ایتالین|Subway Spicy Italian|spicy italian|subway|p:438,210,20,43,20:brand|۱۵ سانتی=210;۳۰ سانتی=420
+subwayclub|ساب‌وی کلاب|Subway Club|subway club|subway|p:306,233,24.5,45.8,4.1:brand|۱۵ سانتی=233;۳۰ سانتی=466
+subwayturkey|ساب‌وی بوقلمون|Subway Turkey|ساب وی بوقلمون|subway|p:244,168,16,38,3:brand|۱۵ سانتی=168;۳۰ سانتی=336
+subwayham|ساب‌وی ژامبون|Subway Ham|ساب وی ژامبون|subway|p:273,205,17.3,45.9,3.6:brand|۱۵ سانتی=205;۳۰ سانتی=410
+subwayveg|ساب‌وی سبزیجات (وجی دلایت)|Subway Veggie Delite|ساب وی سبزیجات,veggie delite|subway|p:231,162,9.9,44.9,2.4:brand|۱۵ سانتی=162;۳۰ سانتی=324
+subwaycookie|کوکی ساب‌وی|Subway cookie|کوکی ساب وی|subway|p:220,45,2.2,29,10.5:brand|عدد=45
+bigmac|بیگ‌مک مک‌دونالد|McDonald's Big Mac|بیگ مک,بیگمک,مک دونالد,مکدونالد,مک‌دونالد,big mac,mcdonalds|mcd|p:524,229:brand:u:172065|عدد=229
+mcmenu|منوی بیگ‌مک متوسط (با سیب‌زمینی و نوشابه)|Big Mac medium menu|منوی بیگ مک,منو مک دونالد,منوی مک دونالد|mcd|p:855,743,31,109,33:brand|منو=743
+mchamburger|همبرگر مک‌دونالد|McDonald's Hamburger|همبرگر مک دونالد|mcd|p:247,103:brand:u:170717|عدد=103
+mccheese|چیزبرگر مک‌دونالد|McDonald's Cheeseburger|چیزبرگر مک دونالد,چیز برگر مک دونالد|mcd|p:297,117:brand:u:170320|عدد=117
+mcdouble|دوبل چیزبرگر مک‌دونالد|McDonald's Double Cheeseburger|دبل چیزبرگر مک دونالد|mcd|p:438,172:brand:u:172065|عدد=172
+mcchicken|مک‌چیکن|McChicken|مک چیکن,مکچیکن|mcd|p:468,200:brand:u:173305|عدد=200
+mcquarter|کوارتر پاندر مک‌دونالد|Quarter Pounder with cheese|کوارتر پاندر,کوارترپاندر,quarter pounder|mcd|p:533,208:brand:u:170719|عدد=208
+mcbigtasty|بیگ تیستی مک‌دونالد|Big Tasty|بیگ تستی,big tasty|mcd|p:669,286:brand:u:172066|عدد=286
+mcchili|چیلی چیکن مک‌دونالد|Chili Chicken|chili chicken|mcd|p:339,137:brand:u:173305|عدد=137
+mckroket|مک‌کروکت|McKroket|مک کروکت,mckroket|mcd|p:347,154,11,39,16:brand|عدد=154
+mcfish|فیله‌ا‌فیش مک‌دونالد|Filet-O-Fish|فیله فیش,filet o fish|mcd|u:170319|عدد=142
+mcnuggets|ناگت مک‌دونالد|Chicken McNuggets|مک ناگت,مک‌ناگت,ناگت مک دونالد,mcnuggets|mcd|p:265,109:brand:u:173297|۶ عددی=109;۹ عددی=163;۲۰ عددی=363;عدد=18
+mcfries|سیب‌زمینی مک‌دونالد|McDonald's fries|سیب زمینی مک دونالد|mcd|p:329,114,3.6,42,15.5:brand|متوسط=114;کوچک=80;بزرگ=150
+mcflurry|مک‌فلوری اوریو|McFlurry Oreo|مک فلوری,mcflurry|mcd|p:433,213,8,64,15:brand|عدد=213
+mccone|بستنی قیفی مک‌دونالد|McDonald's ice cream cone|بستنی قیفی|mcd|p:137,90,3.7,22,3.9:brand|عدد=90
+whopper|واپر برگرکینگ|Burger King Whopper|واپر,برگر کینگ,برگرکینگ,whopper,burger king|bk|p:620,278,29.9,50.6,32.7:brand|عدد=278
+whoppercheese|واپر چیز برگرکینگ|Whopper Cheese|واپر پنیری|bk|p:730,299,31.6,46.2,43:brand|عدد=299
+doublewhopper|دوبل واپر|Double Whopper|دبل واپر|bk|p:849,355,45.1,46.9,51.1:brand|عدد=355
+bkcheese|چیزبرگر برگرکینگ|BK Cheeseburger|چیزبرگر برگر کینگ|bk|p:350,121:brand:u:170329|عدد=121
+bklongchicken|لانگ چیکن برگرکینگ|BK Long Chicken|لانگ چیکن,long chicken|bk|p:594,209,22.6,54.9,31.3:brand|عدد=209
+bkcrispy|کریسپی چیکن برگرکینگ|BK Crispy Chicken|کریسپی چیکن,crispy chicken|bk|p:509,184,17.3,44.7,28.7:brand|عدد=184
+bkfries|سیب‌زمینی برگرکینگ|BK fries|سیب زمینی برگر کینگ|bk|p:306,116,3.5,42,13:brand|متوسط=116;کوچک=74
+bkonion|پیاز حلقه‌ای برگرکینگ|BK onion rings|پیاز سوخاری,اونیون رینگ,onion rings|bk|p:278,90,4,34,13.5:brand|۶ عددی=90
+bkwrap|رپ مرغ گریل برگرکینگ|BK grilled chicken wrap|رپ مرغ,chicken wrap|bk|p:312,206,20,30,12:brand|عدد=206
+zinger|زینگر برگر KFC|KFC Zinger Burger|زینگر,کی اف سی,کی‌اف‌سی,kfc,zinger|kfc|p:515,185,26,43.6,25.5:brand|عدد=185
+kfcoriginal|اورجینال برگر KFC|KFC Original Burger|kfc burger|kfc|p:452,180,25.8,41.5,19.6:brand|عدد=180
+kfctwister|توئیستر KFC|KFC Twister|توییستر,twister|kfc|p:392,185,16.4,44.8,16.3:brand|عدد=185
+kfcwing|بال تند KFC (هات‌وینگز)|KFC hot wing|هات وینگ,هات وینگز,hot wings|kfc|p:95,30,6.2,1.7,7:brand|عدد=30
+kfcbreast|سینه مرغ سوخاری KFC|KFC Original breast|سینه کی اف سی|kfc|u:170744|عدد=125
+kfcdrum|ساق مرغ KFC|KFC drumstick|ساق مرغ,drumstick|kfc|u:170745|عدد=55
+kfcstrips|استریپس KFC|KFC crispy strips|استریپس,فیله کنتاکی,crispy tender|kfc|u:170341|عدد=52
+kfcpopcorn|پاپ‌کورن چیکن KFC|KFC popcorn chicken|پاپ کورن مرغ|kfc|u:170737|پرس=115
+kfcfries|سیب‌زمینی KFC|KFC fries|سیب زمینی کی اف سی|kfc|p:320,120,4,42,15:brand|متوسط=120;کوچک=106;بزرگ=140
+kipsalon|کیپسالون KFC|KFC Kipsalon|kipsalon|kfc|p:809,360,36,62,46:brand|عدد=360
+dominos|پیتزا دومینو (پنیر، خمیر کلاسیک)|Domino's cheese pizza|دومینوز,دومینو,dominos|fast|u:173282|برش=85;عدد=620
+@هلندی
+kroket|کروکت|Kroket|کروکت,kroket,croquette|dutch|n:271,8.5,24,16.6:label|عدد=70;با نان=125
+frikandel|فریکاندل|Frikandel|فریکاندل,frikandel|dutch|n:258,12,9,18.9:label|عدد=70
+frikandelspeciaal|فریکاندل اسپشیال (با سس و پیاز)|Frikandel speciaal|frikandel speciaal|dutch|n:273,8.5,11,21.5:label|عدد=125
+kaassouffle|سوفله پنیر|Kaassoufflé|kaassoufflé,سوفله پنیر|dutch|n:293,8,26,18.9:label|عدد=70
+bitterbal|بیتربالن|Bitterballen|bitterballen,بیتربال|dutch|n:271,8.5,24,16.6:est|عدد=25
+patatmayo|سیب‌زمینی با مایونز (پاتات مت)|Fries with mayo|patat met,friet met|dutch|n:300,3.2,28.5,19.3:est|پرس=190
+stroopwafel|استروپ‌وافل|Stroopwafel|استروپ وافل,وافل هلندی,stroopwafel|dutch|n:455,4.2,65,19.5:est|عدد=32
+oliebol|اولی‌بولن|Oliebol|oliebollen,اولیبولن,اولی بول|dutch|n:235,5.5,36,7.4:est|عدد=70
+appelflap|آپل‌فلپ|Apple turnover|appelflap,پای سیب|dutch|n:285,3.2,33,15:est|عدد=110
+poffertjes|پوفرتیس (با کره و پودرقند)|Poffertjes|poffertjes,پفرچس|dutch|n:265,5.5,38,10:est|پرس=150
+pannenkoek|پنکیک هلندی|Dutch pancake|پنکیک,pannenkoek,pancake|dutch|n:205,6.8,27,7.6:est|عدد=110
+hagelslag|شکلات خرد روی نان (هاخل‌سلاخ)|Chocolate sprinkles|hagelslag,هاخلسلاخ|dutch|n:445,5.5,66,17:est|پرس=15
+speculaas|اسپکولاس / بیسکویت دارچینی|Speculaas|speculaas,لوتوس,lotus|dutch|b:D730600|عدد=8
+ontbijtkoek|کیک صبحانه هلندی|Ontbijtkoek|ontbijtkoek|dutch|n:310,3,70,1.5:est|برش=20
+tompouce|تامپوس|Tompouce|tompouce,ناپلئونی|dutch|n:270,3.3,38,11.5:est|عدد=115
+vla|فلا وانیلی|Vanilla custard|vla,دسر وانیلی|dutch|n:90,2.8,13.5,2.7:est|پیاله=200
+stamppot|استامپوت (کلم کیل و سیب‌زمینی)|Kale mash|stamppot,boerenkool,استامپوت|dutch|n:105,3.2,12,4.6:est|بشقاب=400
+rookworst|رووک‌وورست (سوسیس دودی)|Smoked sausage|rookworst|dutch|n:310,13,3,27.5:est|پرس=90
+snert|اسنرت (سوپ نخود)|Dutch pea soup|snert,erwtensoep,سوپ نخود فرنگی|dutch|n:92,6,8.5,3.4:est|کاسه=350
+drop|دروپ (شیرین‌بیان)|Dutch liquorice|drop,شیرین بیان|dutch|b:S410000|عدد=4
+goudatosti|توستی (نان، پنیر، ژامبون)|Tosti|tosti,توستی,ساندویچ گرم پنیر|dutch|n:285,14.5,29,12:est|عدد=120
+@غذاهای جهان
+lasagna|لازانیا|Lasagne|لازانیا,lasagne|world|n:142,8,12.5,6.6:est|پرس=350
+bolognese|اسپاگتی بولونز|Spaghetti bolognese|بولونز,اسپاگتی بلونز|world|n:135,7,16.5,4.4:est|بشقاب=400
+carbonara|پاستا کربنارا / آلفردو|Pasta carbonara / alfredo|آلفردو,پاستا آلفردو,کربنارا,پنه آلفردو|world|n:195,8.5,20,9:est|بشقاب=380
+padthai|پد تای|Pad thai|پدتای,pad thai|world|n:165,8,21,5.4:est|بشقاب=400
+nasi|ناسی گورنگ|Nasi goreng|nasi,برنج سرخ‌شده,ناسی|world|n:165,6.5,21,6:est|بشقاب=400
+bami|بامی گورنگ|Bami goreng|bami,بامی|world|n:155,6.5,19,5.8:est|بشقاب=400
+loempia|اسپرینگ رول|Spring roll|loempia,اسپرینگ رول,رول بهاری|world|b:X9A3030|عدد=60;بزرگ=200
+satay|ساته مرغ با سس بادام‌زمینی|Chicken satay|saté,kipsaté,ساته|world|n:222,18,7,13.5:est|سیخ=60;پرس=200
+curry|خوراک کاری مرغ|Chicken curry|کاری,کاری مرغ,curry,تیکا ماسالا,tikka masala|world|n:138,11,6,7.8:est|پرس=250
+ramen|رامن|Ramen|ramen|world|n:88,5,10,3:est|کاسه=550
+burrito|بوریتو|Burrito|burrito|world|b:X9A4010|عدد=280
+taco|تاکو گوشت|Beef taco|taco|world|u:170689|عدد=100
+poke|پوکی بول سالمون|Salmon poke bowl|poke bowl,پوکه بول,پوکی بول|world|n:145,8,18,4.6:est|کاسه=450
+roti|روتی مرغ سورینامی|Surinamese chicken roti|roti kip,روتی|world|n:165,9.5,18,6.2:est|پرس=480
+shawarmaplate|بشقاب شاورما با برنج|Shawarma plate|شاورما بشقابی|world|n:175,11,16,7.5:est|پرس=480
+@لبنیات
+milkwhole|شیر پرچرب|Whole milk|شیر,شیر کامل,volle melk,milk|dairy|n:64,3.3,4.7,3.5:label|لیوان=240
+milksemi|شیر نیم‌چرب|Semi-skimmed milk|شیر کم چرب,شیر کم‌چرب,halfvolle melk|dairy|n:47,3.4,4.7,1.5:label|لیوان=240
+milkskim|شیر بدون چربی|Skimmed milk|شیر بی چربی,magere melk|dairy|n:35,3.5,4.8,0.1:label|لیوان=240
+soymilk|شیر سویا|Soy drink|sojamelk|dairy|n:39,3.2,2.5,1.8:label|لیوان=240
+almondmilk|شیر بادام بدون شکر|Unsweetened almond drink|amandelmelk|dairy|n:14,0.5,0.1,1.2:label|لیوان=240
+oatmilk|شیر جو دوسر|Oat drink|havermelk,oat milk|dairy|n:46,1,6.7,1.5:label|لیوان=240
+yogurt|ماست معمولی|Plain yogurt|ماست,yoghurt|dairy|b:M141300|پیاله=150;قاشق غذاخوری=25;لیوان=240
+yogurtlow|ماست کم‌چرب|Low-fat yogurt|ماست کم چرب,magere yoghurt|dairy|b:M141200|پیاله=150;قاشق غذاخوری=25
+yogurtgreek|ماست یونانی / پرچرب|Greek yogurt 10%|ماست پرچرب,ماست چکیده,griekse yoghurt|dairy|b:M141500|پیاله=150;قاشق غذاخوری=25
+skyr|اسکیر|Skyr|skyr,ماست پروتئینی|dairy|b:M710100|پیاله=150
+kwark|کوارک بدون چربی|Low-fat quark|kwark,کوارک,magere kwark|dairy|n:58,9.5,4,0.2:label|پیاله=200
+doogh|دوغ|Doogh|دوغ گازدار|drink|n:28,1.5,2.2,1.4:est|لیوان=240;قوطی=330
+kefir|کفیر|Kefir|kefir|dairy|b:M130300|لیوان=240
+buttermilk|کارنه‌ملک|Buttermilk|karnemelk|dairy|b:M150000|لیوان=240
+kashk|کشک مایع|Kashk|کشک|dairy|n:130,14,8,5:est|قاشق غذاخوری=20
+feta|پنیر فتا / لیقوان|Feta cheese|پنیر,پنیر سفید,پنیر فتا,پنیر لیقوان,پنیر تبریز,feta|dairy|b:M012200|تکه=30;قاشق غذاخوری=20
+gouda|پنیر گودا ۴۸+|Gouda cheese|گودا,پنیر گودا,kaas,پنیر ورقه‌ای,پنیر ورقه ای|dairy|b:M402600|برش=20
+gouda30|پنیر ۳۰+ (کم‌چرب)|Reduced-fat cheese|پنیر کم چرب,30+ kaas|dairy|b:M402400|برش=20
+mozzarella|پنیر پیتزا / موزارلا|Mozzarella|موزارلا,پنیر پیتزا,mozzarella|dairy|n:255,18.5,1,19.7:est|قاشق غذاخوری=10;مشت=30
+parmesan|پنیر پارمزان|Parmesan|پارمزان|dairy|b:M306400|قاشق غذاخوری=6
+creamcheese|پنیر خامه‌ای|Cream cheese|پنیر خامه ای,فیلادلفیا,philadelphia|dairy|n:235,5.5,4.3,21.5:label|قاشق غذاخوری=20
+cottage|پنیر کاتیج|Cottage cheese|کاتیج,hüttenkäse|dairy|b:M711300|قاشق غذاخوری=25;پیاله=150
+cream|خامه|Whipping cream 30%|خامه صبحانه,سرشیر,slagroom|dairy|b:M173800|قاشق غذاخوری=15
+butter|کره|Butter|کره,roomboter,boter|fat|n:741,0.7,0.6,82:label|قاشق چای‌خوری=5;قاشق غذاخوری=14;تکه=10
+icecream|بستنی وانیلی|Vanilla ice cream|بستنی,ijs,ice cream|sweet|b:S241000|اسکوپ=55;لیوان=130
+icecreamsonnati|بستنی سنتی زعفرانی|Saffron ice cream|بستنی سنتی,بستنی زعفرانی|sweet|n:218,4.2,23,12:est|اسکوپ=65;پیاله=150
+faloodeh|فالوده شیرازی|Faloodeh|فالوده|sweet|n:128,0.3,31.5,0.1:est|پیاله=200
+@حبوبات
+lentilcooked|عدس پخته|Boiled lentils|عدس,linzen|legume|n:116,9,16.3,0.5:est|قاشق غذاخوری=18;لیوان=200
+chickpeacooked|نخود پخته|Boiled chickpeas|نخود,kikkererwten|legume|n:150,8.4,20,2.6:est|قاشق غذاخوری=15;لیوان=165
+kidneycooked|لوبیا قرمز پخته|Boiled kidney beans|لوبیا قرمز,لوبیا,kidneybonen|legume|n:127,8.7,18.5,0.5:est|قاشق غذاخوری=17;لیوان=177
+favacooked|باقالی پخته|Boiled fava beans|باقالی,باقلا,باقالی با گلپر|legume|n:88,7.1,11.6,0.7:est|پیاله=150
+soyachunk|سویا خشک (پروتئین سویا)|Dry soy protein|سویا|legume|n:345,50,25,2:est|پیاله=30
+tofu|توفو|Tofu|tofu|legume|b:H861000|تکه=50
+@سبزیجات
+tomato|گوجه‌فرنگی|Tomato|گوجه,گوجه فرنگی,tomaat|veg|b:G561100|عدد=110
+cucumber|خیار|Cucumber|خیار,komkommer|veg|b:G520100|عدد=110
+lettuce|کاهو|Lettuce|کاهو,sla|veg|b:G103100|پیاله=50;عدد=300
+onion|پیاز|Onion|پیاز خام,ui|veg|b:G480100|عدد=110
+piazdagh|پیازداغ|Fried onions|پیاز داغ,پیاز سرخ‌شده|fat|b:X5A9030|قاشق غذاخوری=12
+garlic|سیر|Garlic|سیر خام,knoflook|veg|b:G490100|حبه=4
+pepper|فلفل دلمه‌ای|Bell pepper|فلفل دلمه,فلفل دلمه ای,paprika|veg|b:G543100|عدد=150
+carrot|هویج|Carrot|هویج خام,wortel|veg|b:G620100|عدد=70
+spinach|اسفناج|Spinach|اسفناج خام,spinazie|veg|b:G211100|پیاله=30
+herbsfresh|سبزی خوردن|Fresh herbs|سبزی,ریحان,جعفری|veg|n:31,2.9,3.4,0.5:est|پیاله=50
+eggplantfried|بادمجان سرخ‌شده|Fried eggplant|بادمجان سرخ شده,بادمجون سرخ کرده|veg|b:X551142|عدد=120
+eggplant|بادمجان کبابی|Roasted eggplant|بادمجان,بادمجون|veg|b:G510162|عدد=180
+zucchini|کدو سبز|Courgette|کدو,courgette|veg|b:G582100|عدد=180
+broccoli|بروکلی|Broccoli|بروکلی,broccoli|veg|b:G312100|پیاله=90
+cauliflower|گل‌کلم|Cauliflower|گل کلم,bloemkool|veg|b:G311100|پیاله=100
+cabbage|کلم|White cabbage|کلم سفید,kool|veg|b:G342100|پیاله=80
+greenbean|لوبیا سبز پخته|Boiled green beans|لوبیا سبز,sperziebonen|veg|b:G710132|پیاله=120
+greenpea|نخود فرنگی|Green peas|نخودفرنگی,doperwten|veg|b:G760100|قاشق غذاخوری=15;پیاله=120
+mushroom|قارچ|Mushrooms|قارچ خام,champignons|veg|b:K701100|عدد=15;پیاله=80
+pumpkin|کدو حلوایی|Pumpkin|کدوحلوایی,کدو تنبل,pompoen|veg|n:28,1,5,0.2:est|پیاله=150
+beet|لبو|Beetroot|چغندر,لبو,biet|veg|b:G613100|عدد=120
+turnip|شلغم پخته|Boiled turnip|شلغم,raap|veg|b:G614132|عدد=150
+celery|کرفس خام|Celery|کرفس,selderij|veg|b:G220100|ساقه=40
+potatoboiled|سیب‌زمینی آب‌پز|Boiled potato|سیب زمینی,سیب‌زمینی,سیب زمینی آب پز,سیب زمینی آبپز,aardappel|veg|b:X610042|عدد=150
+potatomash|پوره سیب‌زمینی|Mashed potato|پوره,پوره سیب زمینی,puree|veg|b:X634012|پیاله=200
+sweetpotato|سیب‌زمینی شیرین تنوری|Baked sweet potato|سیب زمینی شیرین,zoete aardappel|veg|n:92,1.9,19,0.2:est|عدد=180
+avocado|آووکادو|Avocado|آوکادو,avocado|veg|n:160,2,1.8,14.7:est|عدد=150;نصف=75
+vegmix|سبزیجات پخته مخلوط|Cooked mixed vegetables|سبزیجات بخارپز,سبزیجات,groenten|veg|n:45,2.2,6,0.6:est|پیاله=150
+@میوه
+apple|سیب|Apple|سیب,appel|fruit|b:F110100|عدد=150
+banana|موز|Banana|موز,banaan|fruit|n:89,1.1,20.2,0.3:est|عدد=120
+orange|پرتقال|Orange|پرتقال,sinaasappel|fruit|b:F603100|عدد=150
+mandarin|نارنگی|Mandarin|نارنگی,mandarijn|fruit|b:F606100|عدد=75
+grape|انگور|Grapes|انگور,druiven|fruit|b:F311100|خوشه=150;پیاله=150
+watermelon|هندوانه|Watermelon|هندونه,watermeloen|fruit|b:F535100|قاچ=300;پیاله=150
+melon|خربزه / طالبی|Melon|خربزه,طالبی,گرمک,meloen|fruit|b:F533100|قاچ=200;پیاله=150
+strawberry|توت‌فرنگی|Strawberries|توت فرنگی,aardbei|fruit|b:F301100|عدد=15;پیاله=150
+cherry|گیلاس|Cherries|گیلاس,آلبالو,kersen|fruit|n:63,1.1,13.9,0.2:est|عدد=8;پیاله=140
+pear|گلابی|Pear|گلابی,peer|fruit|b:F130100|عدد=170
+peach|هلو / شلیل|Peach|هلو,شلیل,perzik,nectarine|fruit|b:F203100|عدد=150
+apricot|زردآلو|Apricot|زرد آلو,abrikoos|fruit|b:F201100|عدد=35
+plum|آلو|Plum|آلو,گوجه سبز,pruim|fruit|b:F220100|عدد=60
+pomegranate|انار|Pomegranate|انار,granaatappel|fruit|b:F506100|عدد=170;پیاله=150
+kiwi|کیوی|Kiwi|کیوی,kiwi|fruit|b:F514100|عدد=75
+mango|انبه|Mango|انبه,mango|fruit|b:F516100|عدد=200
+pineapple|آناناس|Pineapple|آناناس,ananas|fruit|b:F501100|حلقه=80
+fig|انجیر تازه|Fresh fig|انجیر,vijg|fruit|b:F505100|عدد=50
+persimmon|خرمالو|Persimmon|خرمالو,kaki|fruit|b:F507100|عدد=170
+grapefruit|گریپ‌فروت|Grapefruit|گریپ فروت,grapefruit|fruit|b:F604100|عدد=250
+lemonsweet|لیمو شیرین|Sweet lemon|لیموشیرین|fruit|n:37,0.8,7.5,0.2:est|عدد=130
+blueberry|بلوبری|Blueberries|بلوبری,blauwe bessen|fruit|b:F304100|پیاله=125
+raspberry|تمشک|Raspberries|تمشک,frambozen|fruit|b:F302100|پیاله=125
+mulberry|توت|Mulberries|توت سفید,شاتوت|fruit|n:47,1.4,8.1,0.4:est|پیاله=140
+@خشکبار و مغزها
+date|خرما|Dates|خرما مضافتی,رطب,dadels|dried|n:290,2.2,66,0.3:est|عدد=9
+raisin|کشمش|Raisins|کشمش,rozijnen|dried|n:297,2.5,68,0.6:est|قاشق غذاخوری=10;مشت=30
+driedfig|انجیر خشک|Dried figs|انجیر خشک|dried|b:F505400|عدد=8
+driedapricot|برگه زردآلو|Dried apricots|برگه,قیسی|dried|b:F201400|عدد=8
+walnut|گردو|Walnuts|گردو,walnoten|nut|b:H120100|عدد=5;مشت=30
+almond|بادام|Almonds|بادام,بادوم,amandelen|nut|b:H210100|عدد=1.2;مشت=30
+pistachio|پسته|Pistachios|پسته,pistache|nut|b:H250600|عدد=0.7;مشت=30
+hazelnut|فندق|Hazelnuts|فندق,hazelnoten|nut|b:H130100|مشت=30
+cashew|بادام هندی|Cashews|بادوم هندی,cashewnoten|nut|b:H170100|مشت=30
+peanut|بادام‌زمینی|Peanuts|بادام زمینی,بادوم زمینی,pinda|nut|n:595,25,12,49:est|مشت=30
+mixednuts|آجیل مخلوط|Mixed nuts|آجیل,نوتلمه,noten|nut|n:633,19,14,54:label|مشت=30;پیاله=80
+seeds|تخمه آفتابگردان (مغز)|Sunflower seeds|تخمه,تخمه کدو,zonnebloempitten|nut|b:H430100|مشت=20;پیاله=50
+sesame|کنجد|Sesame seeds|کنجد|nut|b:H420100|قاشق غذاخوری=9
+chia|دانه چیا|Chia seeds|چیا,تخم شربتی,chiazaad|nut|b:H480100|قاشق غذاخوری=11
+peanutbutter|کره بادام‌زمینی|Peanut butter|کره بادام زمینی,pindakaas|fat|b:H880200|قاشق غذاخوری=16
+tahini|ارده|Tahini|ارده,tahin|fat|b:Q901000|قاشق غذاخوری=15
+ardehshireh|ارده شیره|Tahini with grape syrup|ارده و شیره|sweet|n:430,9.5,33,28:recipe|قاشق غذاخوری=18
+coconut|نارگیل خشک|Dried coconut|نارگیل,kokos|nut|n:650,6.5,7,64:est|قاشق غذاخوری=6
+@روغن و سس
+oil|روغن مایع|Vegetable oil|روغن,روغن سرخ کردنی,روغن آفتابگردان,olie|fat|b:Q320000|قاشق غذاخوری=12;قاشق چای‌خوری=4.5
+oliveoil|روغن زیتون|Olive oil|روغن زیتون,olijfolie|fat|b:Q120000|قاشق غذاخوری=12;قاشق چای‌خوری=4.5
+ghee|روغن حیوانی|Ghee|روغن کرمانشاهی,کره محلی,ghee|fat|n:890,0.3,0,98.8:est|قاشق غذاخوری=13
+margarine|مارگارین / کره گیاهی|Margarine|مارگارین,margarine,halvarine|fat|b:Q400000|قاشق چای‌خوری=5
+mayo|سس مایونز|Mayonnaise|مایونز,mayonaise|sauce|n:690,1,2,75:label|قاشق غذاخوری=15
+mayolight|سس مایونز کم‌چرب / فریت‌سوس|Light mayo|مایونز رژیمی,fritessaus|sauce|n:303,0.6,12,28:label|قاشق غذاخوری=17
+ketchup|کچاپ|Ketchup|سس گوجه,سس کچاپ|sauce|b:R141100|قاشق غذاخوری=17
+garlicsauce|سس سیر|Garlic sauce|knoflooksaus|sauce|n:390,1.2,9,39:est|قاشق غذاخوری=17
+mustard|سس خردل|Mustard|خردل,mosterd|sauce|b:R133000|قاشق چای‌خوری=6
+soysauce|سس سویا|Soy sauce|سویاسس,sojasaus|sauce|b:R143000|قاشق غذاخوری=16
+ranch|سس سالاد (رنچ / فرانسوی)|Creamy dressing|سس رنچ,سس فرانسوی,سس هزارجزیره,dressing|sauce|n:430,1.2,7,44:est|قاشق غذاخوری=15
+peanutsauce|سس بادام‌زمینی (ساته)|Peanut sauce|pindasaus|sauce|n:290,9,16,20.5:est|قاشق غذاخوری=20
+pomsyrup|رب انار|Pomegranate molasses|رب انار|sauce|n:270,0.6,66,0.2:est|قاشق غذاخوری=18
+tomatopaste|رب گوجه|Tomato paste|رب,رب گوجه‌فرنگی,tomatenpuree|sauce|b:R160000|قاشق غذاخوری=18
+@شیرین و دسر
+sugar|شکر|Sugar|شکر,suiker|sweet|n:400,0,100,0:label|قاشق چای‌خوری=4;قاشق غذاخوری=12
+ghand|قند|Sugar cube|قند,حبه قند|sweet|n:400,0,100,0:label|حبه=3
+nabat|نبات|Rock candy|نبات,چای نبات|sweet|n:398,0,99.5,0:est|تکه=8
+honey|عسل|Honey|عسل,honing|sweet|b:S120000|قاشق غذاخوری=21;قاشق چای‌خوری=7
+jam|مربا|Jam|مربای آلبالو,مربای هویج,مربای به,jam|sweet|b:S132000|قاشق غذاخوری=20
+nutella|نوتلا / شکلات صبحانه|Hazelnut spread|نوتلا,شکلات صبحانه,nutella|sweet|b:S145000|قاشق غذاخوری=18
+milkchoc|شکلات شیری|Milk chocolate|شکلات,chocolade,chocolate|sweet|b:S530000|ردیف=20;بسته=45
+darkchoc|شکلات تلخ|Dark chocolate|شکلات تلخ ۷۰٪,pure chocolade|sweet|n:585,8.5,35,43:label|ردیف=20
+snickers|اسنیکرز|Snickers|snickers,اسنیکرس|sweet|n:488,8.6,60.5,23:label|عدد=50
+mars|مارس / تویکس|Mars / Twix|mars,twix,تویکس|sweet|n:475,4.3,68,20:label|عدد=50
+kitkat|کیت‌کت|KitKat|کیت کت,kitkat|sweet|n:512,6.5,61,26:label|عدد=41.5
+halva|حلوا (آردی زعفرانی)|Persian saffron halva|حلوا|sweet|r:halva|قاشق غذاخوری=22;تکه=40
+halvaardeh|حلوا ارده|Tahini halva|حلوا شکری,حلواارده,halva|sweet|n:530,12,48,31:est|تکه=30
+sholezard|شله‌زرد|Sholeh zard|شله زرد|sweet|r:sholezard|پیاله=180
+fereni|فرنی|Fereni|فرنی,حریره بادام|sweet|r:fereni|پیاله=180
+shirberenj|شیر برنج|Rice pudding|شیربرنج,rijstepap|sweet|r:shir_berenj|پیاله=180
+zoolbia|زولبیا بامیه|Zoolbia & bamieh|زولبیا,بامیه شیرین,زولبیا و بامیه|sweet|n:385,3.2,58,15.5:est|عدد=25;پرس=100
+baklava|باقلوا|Baklava|باقلوا,باقلوا یزدی,باقلوا ترکی,baklava|sweet|n:440,6.5,50,24:est|عدد=25;بزرگ=50
+gaz|گز|Gaz|گز اصفهان,گز آردی|sweet|n:430,6,72,13.5:est|عدد=15
+sohan|سوهان|Sohan|سوهان قم,سوهان عسلی|sweet|n:515,6,60,28:est|تکه=20
+qottab|قطاب|Qottab|قطاب یزد|sweet|n:475,8,50,27:est|عدد=20
+nokhodchi|نان نخودچی|Chickpea cookies|نخودچی,شیرینی نخودچی|sweet|n:505,9,52,29:est|عدد=8
+berenji|نان برنجی|Rice cookies|نون برنجی,شیرینی برنجی|sweet|n:470,5,61,23:est|عدد=20
+koloocheh|کلوچه (فومن / لاهیجان)|Koloocheh|کلوچه,کلوچه فومن,کلوچه لاهیجان|sweet|n:430,6.5,62,17.5:est|عدد=70
+ranginak|رنگینک|Ranginak|رنگینک|sweet|r:ranginak|برش=60
+noonkhamei|نان خامه‌ای|Cream puff|نون خامه ای,نان خامه ای,رولت,شیرینی تر,شیرینی خامه‌ای|sweet|n:330,5,27,22.5:est|عدد=45
+danish|شیرینی دانمارکی / گل محمدی|Danish pastry|دانمارکی,گل محمدی|sweet|n:390,6.5,47,19.5:est|عدد=80
+cakeyazdi|کیک یزدی / کیک ساده|Cupcake|کیک یزدی,کیک,کیک ساده,muffin,مافین|sweet|n:400,6,52,18.5:est|عدد=50;برش=60
+cakecream|کیک خامه‌ای تولد|Cream cake|کیک تولد,کیک خامه ای,taart|sweet|b:D311200|برش=120
+cakechoc|کیک شکلاتی|Chocolate cake|کیک شکلاتی,chocoladetaart|sweet|b:D433300|برش=80
+brownie|براونی|Brownie|براونی|sweet|b:D4A2000|عدد=55
+cheesecake|چیزکیک|Cheesecake|چیز کیک,cheesecake|sweet|n:320,6,27,21:est|برش=110
+applepie|پای سیب / آپل‌تارت|Apple pie|appeltaart,کیک سیب|sweet|b:D131200|برش=130
+donut|دونات|Doughnut|دونات,دونات شکلاتی,donut|sweet|b:D741600|عدد=60
+tiramisu|تیرامیسو|Tiramisu|تیرامیسو|sweet|n:290,5,30,16:est|پرس=120
+jelly|ژله|Jelly dessert|ژله|sweet|n:65,1.5,14.5,0:est|پیاله=150
+biscuit|بیسکویت ساده|Plain biscuit|بیسکوییت,بیسکویت,پتی‌بور,ساقه طلایی,digestive,koekje|sweet|n:470,7,66,19:est|عدد=9;بسته=60
+cookie|کوکی شکلاتی|Chocolate chip cookie|کوکی,cookie|sweet|n:495,5.8,62,24.5:est|عدد=20;بزرگ=60
+wafer|ویفر|Wafer|ویفر,ویفر شکلاتی|sweet|n:510,6,62,26:est|عدد=20
+gummy|پاستیل|Gummy candy|پاستیل,snoep|sweet|b:S361000|عدد=3;بسته=75
+lavashak|لواشک|Fruit leather|لواشک,آلوچه|sweet|n:285,1.5,68,0.5:est|تکه=20
+@تنقلات
+chips|چیپس سیب‌زمینی|Potato crisps|چیپس,chips|snack|b:K280100|مشت=15;بسته=60;پیاله=30
+pofak|پفک|Cheese puffs|پفک نمکی,پفک,cheetos|snack|n:545,7,53,33:est|مشت=12;بسته=60
+popcorn|پاپ‌کورن|Popcorn|پاپ کورن,چس فیل,چسفیل,ذرت بو داده,popcorn|snack|b:C518000|پیاله=10;بسته=80
+tortillachips|ناچو / چیپس ذرت|Tortilla chips|ناچو,دوریتوس,doritos,nacho|snack|b:C546000|مشت=20;بسته=75
+crackers|کراکر / چوب‌شور|Crackers|چوب شور,چوبشور,کراکر|snack|n:440,10,68,13:est|عدد=4;بسته=40
+muslibar|میان‌وعده بار (گرانولا بار)|Muesli bar|گرانولا بار,mueslireep,پروتئین بار|snack|b:S830000|عدد=30
+proteinbar|پروتئین بار|Protein bar|پروتئین‌بار,proteinereep|snack|n:365,33,33,11.5:label|عدد=55
+whey|پودر پروتئین وی|Whey protein|وی,پروتئین وی,whey,eiwitshake|snack|u:173180|اسکوپ=30
+ricecake|کیک برنجی|Rice cake|rijstwafel,کیک برنجی|snack|b:C532800|عدد=8
+@نوشیدنی
+tea|چای بدون شکر|Tea, unsweetened|چای,چایی,چای تلخ,چای سبز,دمنوش,thee|drink|n:1,0,0.2,0:est|استکان=120;لیوان=240
+teasugar|چای شیرین|Sweet tea|چای با شکر,چای شیرین|drink|n:21,0,5.2,0:recipe|لیوان=240;استکان=120
+coffee|قهوه بدون شکر|Black coffee|قهوه,اسپرسو,قهوه ترک,آمریکانو,espresso,koffie|drink|b:N410100|فنجان=100;لیوان=240
+latte|لاته / کاپوچینو با شیر پرچرب|Latte / cappuccino|لاته,کاپوچینو,کافه لاته,شیر قهوه,latte,cappuccino|drink|b:N418000|لیوان=300;فنجان=180
+coffee3in1|نسکافه ۳ در ۱|3-in-1 coffee|نسکافه,کافی میکس,نسکافه سه در یک|drink|n:430,3,78,12:label|ساشه=18
+hotchoc|شکلات داغ / شیرکاکائو|Hot chocolate|هات چاکلت,شیرکاکائو,شیر کاکائو,شکلات داغ,chocomel|drink|n:84,3.4,12,2.4:label|لیوان=240
+cola|نوشابه (کولا)|Cola|نوشابه,کولا,کوکاکولا,پپسی,فانتا,اسپرایت,cola,fanta,sprite,frisdrank|drink|b:N330000|قوطی=330;لیوان=240;بطری=500
+colazero|نوشابه رژیمی / زیرو|Diet cola|نوشابه زیرو,نوشابه رژیمی,کولا زیرو,کوک زیرو,cola zero|drink|n:0.4,0,0,0:label|قوطی=330;لیوان=240
+icetea|آیس‌تی|Iced tea|آیس تی,ice tea|drink|n:19,0,4.4,0:label|قوطی=330;لیوان=240
+energydrink|نوشابه انرژی‌زا|Energy drink|ردبول,انرژی زا,redbull,هایپ|drink|n:46,0,11,0:label|قوطی=250
+orangejuice|آب پرتقال|Orange juice|آب پرتقال طبیعی,jus d'orange,sinaasappelsap|drink|n:45,0.7,9.5,0.1:est|لیوان=240
+applejuice|آب سیب|Apple juice|آب سیب,appelsap|drink|b:F112600|لیوان=240
+pomjuice|آب انار|Pomegranate juice|آب انار,آب آلبالو|drink|n:56,0.2,13.2,0.2:est|لیوان=240
+carrotjuice|آب هویج|Carrot juice|آب هویج,آبهویج|drink|n:38,0.8,8,0.1:est|لیوان=240
+carroticecream|آب هویج بستنی|Carrot juice with ice cream|آب هویج بستنی,هویج بستنی|drink|n:88,1.7,12.8,3.2:recipe|لیوان=300
+bananashake|شیرموز|Banana milkshake|شیر موز,شیرموز|drink|b:X936410|لیوان=300
+milkshake|میلک‌شیک بستنی|Ice cream milkshake|شیک,میلک شیک,milkshake|drink|n:125,3.5,18,4.3:est|لیوان=350
+majoon|معجون|Majoon shake|معجون,آیس پک|drink|n:172,4.2,20,8.5:est|لیوان=350
+sharbat|شربت (آبلیمو، سکنجبین، آلبالو)|Persian sharbat|شربت,شربت آبلیمو,سکنجبین,شربت آلبالو,شربت خاکشیر,limonade|drink|n:42,0,10.4,0:est|لیوان=240
+smoothie|اسموتی میوه|Fruit smoothie|اسموتی,smoothie|drink|b:F032600|لیوان=250
+maoshaeer|ماءالشعیر|Malt beverage|دلستر,ماالشعیر,ماء الشعیر,malt|drink|b:P122000|قوطی=330;لیوان=240
+beer|آبجو|Beer|آبجو,bier,beer|drink|n:43,0.5,3.6,0:label|لیوان=250;قوطی=330
+wine|شراب|Wine|شراب,wijn,wine|drink|n:83,0.1,2.6,0:label|لیوان=125
+vodka|ودکا / عرق|Vodka|ودکا,عرق,ویسکی,wodka,whisky|drink|b:P712000|شات=40
+water|آب|Water|آب,آب معدنی,water|drink|n:0,0,0,0:label|لیوان=250

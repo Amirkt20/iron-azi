@@ -1,0 +1,67 @@
+beef U151100
+lambfat = 232 17 0 18
+mince U010100
+chickenthigh = 130 19 0 6
+chickenbreast V416100
+chickenliver = 119 17 0.7 4.8
+turkey V486100
+herbs = 31 2.9 3.4 0.5
+onion G480100
+garlic G490100
+oil Q320000
+butter = 741 0.7 0.6 82
+fries = 203 2.9 25.9 9
+splitpea G760400
+kidney H742100
+whitebean = 300 21 39 1.6
+chickpea G770400
+lentil H725100
+walnut H120100
+almond H210100
+pistachio H250100
+pomsyrup = 270 0.6 66 0.2
+cherryjam S132000
+sugar = 400 0 100 0
+eggplant G510100
+tomato G561100
+tompaste R160000
+celery G220100
+okra G530100
+spinach G211100
+driedplum = 240 2.2 57 0.4
+zucchini G582100
+carrot G620100
+potato X610042
+noodle = 350 12 70 1.5
+barley C147000
+wheat = 325 11 60 2
+kashk = 130 14 8 5
+yogurt M141300
+milk = 64 3.3 4.7 3.5
+cream M173800
+rice C_000001
+riceflour = 350 7 78 0.8
+flour C214100
+bread B311000
+baguette B781200
+lavash = 285 9 57 1.5
+pasta = 350 12 70 1.5
+greenbean = 33 2 4 0.2
+fava = 88 7 11 0.7
+dillweed G_000002
+raisin = 297 2.5 68 0.6
+date = 290 2.2 66 0.3
+zereshk = 316 2.5 65 1.5
+egg E111100
+mushroom K701100
+cabbage G342100
+vineleaf = 93 5.6 6.3 2.1
+pepper G543100
+mayo = 690 1 2 75
+pickle = 14 0.8 1.8 0.2
+greenpea G760100
+cucumber G520100
+lemonjuice F601600
+pizzadough D079000
+mozz = 255 18 1 20
+sausage = 290 12 3 26

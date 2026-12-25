@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#fff}canvas{display:block}</style><canvas id=c></canvas>
+<script type=module>
+import {Stage,VIEWS} from '/web/js/coach/stage.js';
+import {makeGym} from '/web/js/coach/gym.js'; window.makeGym=makeGym; window.VIEWS=VIEWS; window.Stage=Stage;
+window.mk=async(w,h,o)=>{const c=document.getElementById('c');c.width=w;c.height=h;window.st=await Stage.open(c,{preserve:true,dpr:1,...o});st.size(w,h);return true};
+try{const m=await import('/web/js/coach/moves.js');window.MOVES=m.MOVES;window.SCENES=m.SCENES}catch(e){window.MOVES={};window.SCENES={};window.moveErr=String(e&&e.stack||e)}
+window.ready=true;
+</script>

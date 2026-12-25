@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0;background:#2b2f33}canvas{display:block}</style><canvas id=c></canvas>
+<script type=module>
+import {Stage,VIEWS} from '/web/js/coach/stage.js'; import * as L from '/web/js/coach/look.js'; import {makeGym} from '/web/js/coach/gym.js'; const m=await import('/web/js/coach/moves.js');
+Object.assign(window,{Stage,VIEWS,L,makeGym,MOVES:m.MOVES,SCENES:m.SCENES}); let st; const out=document.createElement('canvas');
+/** One picture with many shots: each { look, move, t, view }. */
+window.grid=async(list,cols,w,h,o={})=>{const rows=Math.ceil(list.length/cols);out.width=cols*w;out.height=rows*h;const g=out.getContext('2d');const c=document.getElementById('c');if(!st){st=await Stage.open(c,{preserve:true,dpr:1,shadow:o.shadow||1024,floor:o.floor!==false,bg:o.bg===undefined?'#2b2f33':o.bg})}st.size(w,h);let i=0,T=[];
+for(const x of list){const t0=performance.now();if(x.look&&!(await st.setLook(x.look)))throw new Error('look');T.push(performance.now()-t0);st.setMove(m.MOVES[x.move]||m.SCENES[x.move]||null);st.view={...st.view,...(typeof x.view==='string'?VIEWS[x.view]:x.view||{})};st.frame(x.t||0,x.time??.5);g.drawImage(c,(i%cols)*w,Math.floor(i/cols)*h);i++}window.times=T;return out.toDataURL('image/jpeg',.92)};
+/** A transparent picture of one look, the same frame as media/ui/*.webp. */
+window.one=async(l,m,t,v,w,h)=>{const c=document.createElement('canvas'),s=await Stage.open(c,{look:l,preserve:true,dpr:1,shadow:2048,bg:null,floor:false});s.size(w,h);s.setMove(window.SCENES[m]);s.view=v;s.frame(t,.5);const u=c.toDataURL('image/png');s.dispose();return u};
+window.ready=true;
+</script>

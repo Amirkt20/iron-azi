@@ -1,0 +1,67 @@
+# Serves the page and spreads API requests over every healthy API copy.
+# ${API_HOST} may have many addresses. nginx asks DNS again every 5 seconds, so copies can come and go while it runs (needs nginx 1.27.3 or newer).
+log_format json escape=json '{"time":"$time_iso8601","id":"$request_id","method":"$request_method","path":"$uri","status":$status,"seconds":$request_time,"upstream":"$upstream_addr","upstream_seconds":"$upstream_response_time","bytes":$body_bytes_sent}';
+limit_req_zone $binary_remote_addr zone=visitors:20m rate=${API_RATE};
+
+upstream api {
+  zone api_copies 256k;               # shared by all nginx workers
+  resolver ${NGINX_LOCAL_RESOLVERS} valid=5s ipv6=off;
+  random two least_conn;         # picks two copies at random and uses the less busy one
+  server ${API_HOST}:${API_PORT} resolve max_conns=300 max_fails=0;   # a copy never gets more than it can carry; health checks, not slow answers, decide who is out
+  keepalive 512;                 # new connections cost the copies more than idle ones do
+}
+
+server {
+  listen 8080;
+  server_tokens off;
+  root /srv/web;
+  access_log /dev/stdout json;
+  client_max_body_size 5m;
+  client_body_buffer_size 512k;   # most meal photos fit in memory
+  keepalive_timeout 65s;
+  gzip_static on;
+  gzip_vary on;
+
+  # Behind a cloud load balancer or an ingress the visitor's address arrives in a header. Only private networks are believed.
+  set_real_ip_from 10.0.0.0/8; set_real_ip_from 172.16.0.0/12; set_real_ip_from 192.168.0.0/16; set_real_ip_from 127.0.0.0/8;
+  real_ip_header X-Forwarded-For;
+  real_ip_recursive on;
+
+  add_header Content-Security-Policy "default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'" always;
+  add_header Referrer-Policy "same-origin" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Cache-Control $page_cache always;
+
+  location = /healthz { access_log off; default_type text/plain; return 200 "ok\n"; }
+  location = /js/config.js { default_type text/javascript; return 200 "export default { api: '/api' };\n"; }
+  location / { try_files $uri $uri/index.html =404; }
+
+  location /api/ {
+    limit_req zone=visitors burst=100 nodelay;
+    limit_req_status 429;
+    proxy_pass http://api;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Request-Id $request_id;
+    proxy_hide_header Cache-Control;   # sent once, by the line above that sets $page_cache
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 65s;
+    # A copy that cannot be reached hands the request to another one. Requests that change data are only repeated if they never reached a copy.
+    # "503 busy" is not on this list on purpose: moving the work of one full copy to the next would bring them all down in turn.
+    proxy_next_upstream error timeout;
+    proxy_next_upstream_tries 2;
+    error_page 502 504 = @busy;
+  }
+  location @busy { internal; default_type application/json; add_header Retry-After 2 always; add_header Cache-Control no-store always; return 503 '{"error":"busy"}'; }
+}
+
+# Pictures, films, fonts and the 3D library change rarely; everything else is checked for a newer version on each visit.
+map $uri $page_cache {
+  ~^/api/                        "no-store";
+  ~^/(media|fonts|vendor)/       "public, max-age=604800";
+  default                        "no-cache";
+}
+
+types { application/manifest+json webmanifest; }

@@ -1,0 +1,19 @@
+# Everything on a laptop with minikube or kind, database included. See the README for the commands.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: iron-azi
+resources: [../base, stores.yaml]
+images:
+  - { name: iron-azi/server, newTag: dev }
+  - { name: iron-azi/web, newTag: dev }
+secretGenerator:
+  - name: secrets
+    literals:                               # for a laptop only
+      - DATABASE_URL=postgres://azi:local-only@db:5432/azi
+      - REDIS_URL=redis://redis:6379
+      - POSTGRES_PASSWORD=local-only
+      - ANTHROPIC_API_KEY=
+patches:
+  - target: { kind: Deployment, name: worker }   # without a Claude key there is nothing for it to do
+    patch: |
+      - { op: replace, path: /spec/replicas, value: 0 }

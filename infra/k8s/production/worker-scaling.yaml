@@ -1,0 +1,13 @@
+# One worker for every 8 photos waiting or being read; none at all when nobody sends photos.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: { name: worker }
+spec:
+  scaleTargetRef: { name: worker }
+  minReplicaCount: 0
+  maxReplicaCount: 15
+  pollingInterval: 5
+  cooldownPeriod: 300
+  triggers:
+    - type: redis-streams
+      metadata: { addressFromEnv: REDIS_ADDRESS, passwordFromEnv: REDIS_PASSWORD, enableTLS: "true", stream: photos, streamLength: "8" }

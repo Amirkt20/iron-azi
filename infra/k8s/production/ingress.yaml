@@ -1,0 +1,11 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  annotations: { cert-manager.io/cluster-issuer: letsencrypt }   # needs cert-manager; remove it if your cloud makes certificates
+spec:
+  ingressClassName: nginx
+  tls: [{ hosts: [azi.example.com], secretName: web-tls }]
+  rules:
+    - host: azi.example.com
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: web, port: { name: http } } } }] }

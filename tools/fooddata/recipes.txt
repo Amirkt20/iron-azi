@@ -1,0 +1,61 @@
+# Persian home recipes used to estimate dishes that no composition table lists.
+# name | cooked weight in grams | ingredient=grams (raw) ...    (absorbed oil only for fried food)
+ghormeh_sabzi|1700|beef=500 herbs=600 onion=200 kidney=110 oil=90
+gheymeh|1650|beef=500 splitpea=150 onion=250 tompaste=80 oil=80 fries=250
+fesenjan|1750|chickenthigh=700 walnut=380 pomsyrup=200 onion=200 sugar=40 oil=40
+bademjan|1750|beef=500 eggplant=800 tomato=300 tompaste=60 onion=200 oil=125
+karafs|1650|beef=500 celery=800 herbs=200 onion=200 oil=90
+bamieh|1550|beef=500 okra=500 tompaste=80 tomato=200 onion=200 oil=85
+gheymeh_bademjan|1750|beef=450 splitpea=120 eggplant=600 onion=220 tompaste=80 oil=120
+alooesfenaj|1600|beef=450 spinach=800 driedplum=200 onion=200 oil=85
+kadoo|1650|beef=450 zucchini=900 tompaste=70 onion=200 oil=100
+khoresh_morgh|1500|chickenthigh=900 onion=250 tompaste=70 carrot=150 oil=70
+abgoosht|2800|lambfat=650 chickpea=120 whitebean=110 potato=500 tomato=200 onion=200 tompaste=30
+ash_reshteh|3800|noodle=400 whitebean=90 chickpea=90 lentil=110 herbs=800 onion=300 oil=115 kashk=250
+ash_jo|2900|barley=200 whitebean=100 chickpea=60 herbs=500 onion=250 oil=75 kashk=150
+ash_doogh|2700|yogurt=1000 rice=100 chickpea=90 herbs=400 mince=180 onion=100 oil=35
+ash_anar|2700|rice=120 splitpea=100 herbs=500 mince=200 pomsyrup=150 onion=200 sugar=40 oil=55
+haleem|2700|wheat=500 turkey=500 butter=70
+haleem_bademjan|1900|eggplant=800 lambfat=350 lentil=60 rice=60 onion=250 oil=80 kashk=100
+adasi|1450|lentil=320 potato=200 onion=200 tompaste=30 oil=45
+loobia|1400|kidney=320 onion=250 tompaste=60 oil=55
+soup_jo|1900|barley=120 milk=500 chickenbreast=250 carrot=150 butter=40 cream=60 onion=100
+chelo|1360|rice=500 oil=65
+kateh|1420|rice=500 oil=35
+tahdig_nan|300|lavash=170 oil=55
+tahdig_sib|420|potato=480 oil=60
+loobia_polo|1950|rice=500 beef=320 greenbean=400 onion=150 tompaste=80 oil=90
+estamboli|1950|rice=500 potato=300 tomato=400 tompaste=40 onion=150 oil=85
+adas_polo|1950|rice=500 lentil=150 raisin=80 date=80 onion=150 oil=90
+sabzi_polo|1650|rice=500 herbs=300 oil=80
+baghali_polo|1800|rice=500 fava=350 dillweed=80 oil=85
+zereshk_polo|1450|rice=500 zereshk=50 sugar=30 oil=80
+kalam_polo|2000|rice=450 mince=350 cabbage=500 onion=150 oil=95
+albaloo_polo|1750|rice=500 cherryjam=350 oil=75 mince=200
+shirin_polo|1600|rice=500 carrot=200 sugar=120 almond=50 pistachio=40 oil=85
+tahchin|1950|rice=500 yogurt=300 egg=220 chickenbreast=420 oil=115
+gheymeh_nesar|1500|rice=450 beef=350 almond=50 pistachio=40 zereshk=40 sugar=40 oil=90
+macaroni|1950|pasta=500 mince=320 tompaste=90 onion=180 mushroom=150 oil=65
+kuku_sabzi|820|herbs=500 egg=330 walnut=50 zereshk=20 flour=20 oil=65
+kuku_sib|760|potato=600 egg=165 oil=75
+kotlet|850|mince=400 potato=350 egg=55 onion=100 bread=40 oil=65
+shami|900|mince=400 splitpea=180 egg=110 onion=150 oil=70
+koofteh|1900|mince=500 rice=120 splitpea=110 herbs=150 onion=250 egg=55 walnut=40 tompaste=40 oil=45
+dolmeh_mo|1550|rice=200 mince=250 splitpea=80 herbs=250 vineleaf=200 onion=150 sugar=40 oil=65
+dolmeh_felfel|1900|rice=180 mince=300 splitpea=60 herbs=200 pepper=800 onion=150 tompaste=60 oil=60
+mirza|1050|eggplant=900 tomato=500 egg=220 garlic=50 oil=85
+kashk_bademjan|950|eggplant=900 kashk=150 onion=200 walnut=40 garlic=20 oil=120
+omlet|520|egg=220 tomato=400 tompaste=20 oil=28
+vavishka|700|chickenliver=450 onion=200 tomato=250 oil=50
+jaghoor|650|chickenliver=500 onion=250 tompaste=20 oil=50
+salad_shirazi|740|cucumber=300 tomato=300 onion=100 lemonjuice=30 oil=12
+olivieh|1650|potato=600 chickenbreast=300 egg=220 pickle=200 greenpea=150 mayo=250
+mast_khiar|800|yogurt=500 cucumber=260 walnut=20 raisin=18
+borani|900|yogurt=450 spinach=600 onion=100 oil=30
+makhloot_pizza|900|pizzadough=420 mozz=220 mince=120 sausage=100 mushroom=120 pepper=80 tompaste=40 oil=20
+bandari|400|sausage=170 onion=120 tompaste=30 baguette=110 oil=25
+halva|1050|flour=250 sugar=250 oil=190
+sholezard|2100|rice=200 sugar=400 butter=60 almond=30
+fereni|1150|milk=1000 riceflour=70 sugar=110
+shir_berenj|1300|milk=1000 rice=130 sugar=60
+ranginak|700|date=400 flour=150 butter=90 walnut=80

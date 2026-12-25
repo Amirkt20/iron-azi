@@ -1,0 +1,6 @@
+node_modules/
+infra/.env
+infra/k8s/**/secrets.env
+sessions*.json
+*.log
+__pycache__/

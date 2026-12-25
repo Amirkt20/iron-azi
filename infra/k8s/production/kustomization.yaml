@@ -1,0 +1,21 @@
+# For a real cluster with a managed PostgreSQL, Redis and S3 bucket. Before the first deploy:
+#   1. change the image names, the host name in ingress.yaml and PUBLIC_URL below
+#   2. create the secret (see secrets.example.env):
+#      kubectl -n iron-azi create secret generic secrets --from-env-file=secrets.env
+#   3. install KEDA (https://keda.sh), which scales the photo workers
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: iron-azi
+resources: [../base, ingress.yaml, worker-scaling.yaml]
+images:
+  - { name: iron-azi/server, newName: ghcr.io/YOUR-NAME/iron-azi-server, newTag: "1.0.0" }
+  - { name: iron-azi/web, newName: ghcr.io/YOUR-NAME/iron-azi-web, newTag: "1.0.0" }
+configMapGenerator:
+  - name: settings
+    behavior: merge
+    literals:
+      - PUBLIC_URL=https://azi.example.com
+patches:
+  - target: { kind: Deployment, name: worker }   # KEDA decides how many there are
+    patch: |
+      - { op: remove, path: /spec/replicas }

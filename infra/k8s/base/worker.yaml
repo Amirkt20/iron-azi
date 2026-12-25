@@ -1,0 +1,26 @@
+# Reads meal photos with Claude. Work arrives through a Redis stream, so copies never talk to each other.
+# production/ adds an autoscaler that follows the length of the queue.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worker }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: worker } }
+  template:
+    metadata:
+      labels: { app: worker }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "9090" }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 90     # time to finish the photos in hand
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: worker
+          image: iron-azi/server
+          command: ["node", "src/worker.js"]
+          ports: [{ name: ops, containerPort: 9090 }]
+          envFrom: [{ configMapRef: { name: settings } }, { secretRef: { name: secrets } }]
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 256Mi } }
+          livenessProbe: { httpGet: { path: /livez, port: ops }, periodSeconds: 10, timeoutSeconds: 3 }
+          readinessProbe: { httpGet: { path: /readyz, port: ops }, periodSeconds: 5, timeoutSeconds: 3 }

@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: iron-azi
+resources: [namespace.yaml, api.yaml, worker.yaml, web.yaml, network.yaml]
+configMapGenerator:
+  - name: settings
+    literals:
+      - PUBLIC_URL=http://localhost:8080
+      - DRAIN_MS=12000
+      - DB_POOL=10
+      - CLAUDE_MODEL=claude-sonnet-5-6
+      - AI_PER_USER_DAILY=40
+      - AI_TOTAL_DAILY=2000
+labels:
+  - pairs: { app.kubernetes.io/part-of: iron-azi }
