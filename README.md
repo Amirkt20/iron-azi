@@ -1,5 +1,7 @@
 # Iron Azi
 
+[![ci](https://github.com/Amirkt20/iron-azi/actions/workflows/ci.yml/badge.svg)](https://github.com/Amirkt20/iron-azi/actions/workflows/ci.yml)
+
 A home-gym fitness app with a calorie counter and a 3D coach you design yourself.
 
 ![Today: calories on the bar, with the coach](docs/today.jpg)
@@ -171,7 +173,7 @@ For a real cluster, use a managed PostgreSQL with a replica, a managed Redis and
 
 Checked here: `node --test tests/*.test.mjs` (calculations, English and Persian sentences, every hairstyle, hat, beard and outfit on both bodies) and `cd server && npm test` (two API copies, a worker, real PostgreSQL with a replica, real Redis, an S3 stand-in, a Claude stand-in and a Google stand-in). The page was used from sign-up to a workout in Chrome at phone, tablet and laptop size and in WebKit, the engine Safari is built on. The nginx configuration was run and load-tested outside a container, the Compose file was validated, and the Kubernetes objects were checked against the official schemas for 1.31 and 1.37.
 
-Not checked here, because the sandbox could not reach a container registry or those services: building and running the container images, a real cluster, a real Google sign-in and a real Claude key. The CI workflow builds the images, starts everything and signs up a person, so its first run covers the images.
+The CI workflow also builds the container images, starts the whole system and signs up a person through the load balancer. Not checked: a real cluster, a real Google sign-in and a real Claude key.
 
 ## Good to know
 
