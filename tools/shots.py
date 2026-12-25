@@ -26,4 +26,11 @@ with sync_playwright() as p:
     shot('phone-today', 'today', 390, 844, MAYA)
     shot('phone-train', 'move-lunge', 390, 844, KIAN, '.film canvas')
     shot('phone-progress', 'progress', 390, 844, MAYA, 'svg', lambda g: (g.wait_for_timeout(500), g.get_by_role('button', name='Month').click(), g.wait_for_timeout(500), g.evaluate("scrollTo(0, document.querySelector('.finding').getBoundingClientRect().top - 84)")))
+    if not only or 'share' in only: # what messengers show under a link to the page
+        c = b.new_context(viewport=dict(width=1200, height=630)); g = c.new_page(); g.goto(URL.replace('index.html', 'manifest.webmanifest')); g.set_content('''<link rel="stylesheet" href="css/app.css"><style>
+          body{width:1200px;height:630px;overflow:hidden;position:relative;background:linear-gradient(90deg,#131517f2 12%,#13151766 60%,#13151733),url(media/ui/gym-red.webp) 62% 50%/cover}
+          h1{position:absolute;left:64px;top:150px;font-size:178px;font-weight:900;line-height:.88;letter-spacing:.01em}h1 b{display:block;color:var(--redhi);font-weight:900}p{position:absolute;left:68px;top:490px;font-size:33px;font-weight:500;line-height:1.3}
+          img{position:absolute;max-width:none;filter:drop-shadow(0 0 26px #0009)}</style><h1>IRON<b>AZI</b></h1><p>Log what you eat. Train at home.<br>Build your own coach.</p>
+          <img src="media/ui/p-kian.webp" style="height:600px;left:410px;top:88px"><img src="media/ui/p-maya.webp" style="height:600px;left:790px;top:88px"><img src="media/ui/cross.webp" style="height:720px;left:548px;top:16px">''')
+        g.evaluate('document.fonts.ready'); g.wait_for_timeout(700); g.screenshot(path=f'{OUT}/../web/media/ui/share.jpg', type='jpeg', quality=84); c.close()
     b.close()

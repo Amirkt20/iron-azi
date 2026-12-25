@@ -31,6 +31,16 @@ npx serve web
 
 Open the address it prints. There is no server behind it: the diary stays in that browser, and everything works except meal photos and AI estimates.
 
+### A link for your friends
+
+GitHub hosts the page for free. In the repository's **Settings → Pages**, choose **Deploy from a branch**, then `gh-pages` and `/ (root)`. That branch is a copy of `web/`. After a change, refresh it:
+
+```bash
+git subtree push --prefix web origin gh-pages
+```
+
+Nobody needs an account. Each diary stays on the phone or computer it was written on. With GitHub's free plan the repository has to be public.
+
 ### The whole system
 
 Accounts with a name and password, the same diary on every device, and meal photos. You need Docker with Compose.
@@ -179,4 +189,4 @@ The CI workflow also builds the container images, starts the whole system and si
 
 - Calorie numbers are estimates. The limit uses the Mifflin-St Jeor formula (Schofield under 18), exercise uses the 2024 Compendium of Physical Activities minus resting energy, and 7,700 kcal is counted as one kilo of body fat.
 - Goals never go below 1,200 kcal for women and 1,500 for men, and there are no weight-loss goals for minors, during pregnancy or at a low weight. It does not replace a doctor.
-- Fonts, food data and the 3D library have their own licences: see `licenses/`.
+- Fonts, food data and the 3D library have their own licences: see `web/licenses/`.
