@@ -11,16 +11,16 @@ jobs:
   app:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 24 }
       - run: node --test tests/*.test.mjs
 
   server:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm, cache-dependency-path: server/package-lock.json }
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends postgresql redis-server
       - run: npm ci
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [app, server]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Settings for a throw-away machine
         run: sed "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 16)/" infra/.env.example > infra/.env
       - run: docker compose -f infra/compose.yaml up -d --build --wait --wait-timeout 180
@@ -42,14 +42,14 @@ jobs:
           curl -fsS "$base/" | grep -q 'Iron Azi'
           curl -fsS -c jar -H "$h" -H "$j" -d '{"username":"ci-runner","password":"a long enough phrase"}' "$base/api/auth/register" > /dev/null
           curl -fsS -b jar -X PATCH -H "$h" -H "$j" -d '{"w":80}' "$base/api/days/$day" > /dev/null
-          for i in 1 2 3 4 5 6; do curl -fsS -b jar "$base/api/days" | grep -q '"w":80'; done
+          for i in 1 2 3 4 5 6; do curl -fsS -b jar "$base/api/days" | grep -qE '"w": ?80'; done
       - if: failure()
         run: docker compose -f infra/compose.yaml logs --tail 80
 
   manifests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Every overlay builds and matches the Kubernetes schemas
         run: |
           set -eu
