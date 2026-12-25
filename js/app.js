@@ -58,7 +58,7 @@ const saveError = e => ({ quota_exceeded: 'Your log is full. Delete something to
 function waitPill() { if (S.store.kind !== 'api') return null; const p = el('span.waitpill', { role: 'status' }), set = n => { p.hidden = !n; p.textContent = n ? `Offline, ${n} waiting` : ''; }; S.store.onwait = set; set(S.store.waiting); return p; }
 const TABS = [['today', 'Today', 'today'], ['food', 'Food', 'plate'], ['add', 'Log', ''], ['train', 'Train', 'bell'], ['progress', 'Progress', 'chart']], OLD = { move: 'train', chart: 'progress' };
 let last = '', get = null;
-const drawGet = () => { if (get) put(get, app.install?.state === 'available' ? el('button.getapp', { type: 'button', title: 'Its own icon and window on this computer', onclick: () => app.install.go() }, icon('down'), 'Install app') : null); };
+const drawGet = () => { if (get) put(get, app.install?.state === 'available' ? el('button.getapp', { type: 'button', title: 'Its own icon and window on this device', onclick: () => app.install.go() }, icon('down'), 'Install app') : null); };
 function route() {
   if (!S.me || !S.ready) return; const h = location.hash.slice(1), [name, sub] = h.startsWith('move-') ? ['train', h.slice(5)] : [OLD[h] || h || 'today'];
   const make = { today: todayView, food: foodView, train: a => (sub ? moveDetail(a, sub) : moveView(a)), progress: chartView, me: meView, coach: coachView }[name] || todayView, tab = TABS.some(t => t[0] === name) ? name : name === 'me' ? '' : 'today';
@@ -84,5 +84,7 @@ const hot = window.claude?.hot; hot?.snapshot?.(() => ({ draft: JSON.parse(JSON.
 if (!window.claude) { // on a website of its own it can be installed on a phone's home screen and opens without a connection
   document.head.append(el('link', { rel: 'manifest', href: 'manifest.webmanifest' }), el('meta', { name: 'apple-mobile-web-app-title', content: 'Iron Azi' }));
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const offer = inst => { app.install = inst; app.redraw(); }; addEventListener('appinstalled', () => offer(null)); // Android and computers: the browser asks, from our own button
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer({ state: 'available', async go() { await e.prompt(); offer(null); } }); });
 }
 export { app };
