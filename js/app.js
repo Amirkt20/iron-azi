@@ -20,7 +20,7 @@ const app = {
   S, get view() { return view; }, defaults: { cal: tehran ? 'j' : 'g', week: tehran ? 6 : 1 },
   nextColor: () => S.people.length % PLATES.length,
   /** The profile with today's age and the weight that was true on the chosen day. */
-  person(date = S.date) { const m = S.me; let kg = m.kg, best = ''; for (const [d, v] of S.days) if (v.w && d <= date && d > best) { best = d; kg = v.w; } return { ...m, age: E.fromIso(date).getFullYear() - m.born, kg }; },
+  person(date = S.date) { const m = S.me; let kg = m.kg, best = ''; for (const [d, v] of S.days) if (v.w && d <= date && d > best) { best = d; kg = v.w; } const p = { ...m, age: E.fromIso(date).getFullYear() - m.born, kg, on: date }; if (m.aim) { if (date < m.aim.since) delete p.aim; else p.track = E.track(m.aim, S.days, date); } return p; },
   plan(date) { return E.plan(app.person(date)); },
   go(r) { if (location.hash === '#' + r) route(); else location.hash = r; },
   setDate(d) { if (d > E.iso()) return; S.date = d; view?.update(); },
@@ -32,7 +32,7 @@ const app = {
   },
   async remove(date, kind, x) { const old = S.days.get(date)?.[kind]?.[x.id] || x; if (await app.patch(date, { [kind]: { [x.id]: null } })) toast(`${x.name} deleted.`, ['Undo', () => app.patch(date, { [kind]: { [x.id]: old } })]); },
   undo(date, patch) { const o = {}; for (const k of ['meals', 'acts']) if (patch[k]) o[k] = Object.fromEntries(Object.keys(patch[k]).map(id => [id, null])); return app.patch(date, o); },
-  async setWeight(date, w) { if (await app.patch(date, { w })) { const newest = [...S.days].filter(([, v]) => v.w).map(([d]) => d).sort().pop(); if (newest === date) await app.savePerson({ ...S.me, kg: w }, true); } },
+  async setWeight(date, w) { if (!(await app.patch(date, { w }))) return false; const newest = [...S.days].filter(([, v]) => v.w).map(([d]) => d).sort().pop(); return newest !== date || app.savePerson({ ...S.me, kg: w }, true); },
   async savePerson(p, quiet) { try { await S.store.savePerson(p); const i = S.people.findIndex(x => x.id === p.id); i < 0 ? S.people.push(p) : S.people.splice(i, 1, p); if (S.me?.id === p.id) S.me = p; if (quiet) view?.update(); return true; } catch (e) { toast(saveError(e)); return false; } },
   async addFood(f) { S.foods.push(f); S.ix = E.indexFoods(S.foods); try { await S.store.saveFood(S.me.id, f); } catch (e) { toast(saveError(e)); } },
   async enter(p, fresh) {
