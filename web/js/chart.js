@@ -32,17 +32,24 @@ export function columns(box, rows, { onpick } = {}) {
   box.append(host); const ro = new ResizeObserver(draw); ro.observe(box); draw(); return () => ro.disconnect();
 }
 
-/** points: [{x: dayIndex, kg, title}], est: same shape for the calorie-based estimate */
-export function weightLine(box, points, est, days) {
+/** points: [{x: dayIndex, kg, title}], est: same shape for the calorie-based estimate.
+    For the way to a goal: path (the planned line), goal ({x, kg}) and ends (the first and last day in words). */
+export function weightLine(box, points, est, days, { path: way = [], goal, ends, label = 'Body weight' } = {}) {
   const tip = el('div.tipbox', { hidden: true }), host = el('div.chart'), draw = () => {
-    const W = Math.max(280, host.clientWidth || 340), H = 230, L = 46, R = 14, T = 18, B = 16, all = [...points, ...est].map(p => p.kg), lo = Math.floor(Math.min(...all) - .6), hi = Math.ceil(Math.max(...all) + .6), step = Math.max(1, Math.ceil((hi - lo) / 4)), x = i => L + (W - L - R) * i / Math.max(1, days - 1), y = v => T + (H - T - B) * (hi - v) / (hi - lo);
-    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Body weight' });
+    const W = Math.max(280, host.clientWidth || 340), H = ends ? 250 : 230, L = 46, R = 14, T = 18, B = ends ? 34 : 16, all = [...points, ...est, ...way, ...(goal ? [goal] : [])].map(p => p.kg), lo = Math.floor(Math.min(...all) - .6), hi = Math.ceil(Math.max(...all) + .6), step = Math.max(1, Math.ceil((hi - lo) / 4)), x = i => L + (W - L - R) * i / Math.max(1, days - 1), y = v => T + (H - T - B) * (hi - v) / (hi - lo);
+    const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': label });
     for (let v = lo; v <= hi; v += step) s.append(svg('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: css('grid') }), text(L - 9, y(v) + 4, num(v), { 'text-anchor': 'end' }));
     const path = a => a.map((p, i) => `${i ? 'L' : 'M'}${x(p.x).toFixed(1)} ${y(p.kg).toFixed(1)}`).join('');
+    if (way.length) s.append(svg('path', { d: path(way), fill: 'none', stroke: css('chalk'), 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }));
+    if (goal) s.append(svg('circle', { cx: x(goal.x), cy: y(goal.kg), r: 6, fill: css('panel'), stroke: css('chalk'), 'stroke-width': 2.5 }), text(Math.min(W - R, x(goal.x) + 6), y(goal.kg) + 24, `${num(goal.kg, 1)} kg`, { 'text-anchor': 'end', 'font-size': 15, 'font-weight': 700, fill: css('chalk') }));
+    if (ends) s.append(text(L, H - 6, ends[0]), text(W - R, H - 6, ends[1], { 'text-anchor': 'end' }));
     if (est.length > 1) s.append(svg('path', { d: path(est), fill: 'none', stroke: css('cblue'), 'stroke-width': 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round' }));
     if (points.length > 1) s.append(svg('path', { d: path(points), fill: 'none', stroke: css('cgold'), 'stroke-width': 2, 'stroke-linejoin': 'round' }));
     points.forEach(p => { const show = () => { put(tip, el('b', { text: `${num(p.kg, 1)} kg` }), el('div', { text: p.title })); tip.hidden = false; const k = host.clientWidth / W, w = tip.offsetWidth; tip.style.left = Math.min(host.clientWidth - w, Math.max(0, x(p.x) * k - w / 2)) + 'px'; tip.style.top = Math.max(0, y(p.kg) * k - tip.offsetHeight - 12) + 'px'; }; s.append(svg('circle', { cx: x(p.x), cy: y(p.kg), r: 5, fill: css('cgold'), stroke: css('panel'), 'stroke-width': 2 }), svg('circle', { cx: x(p.x), cy: y(p.kg), r: 14, fill: 'transparent', onpointerenter: show, onclick: show, onpointerleave: () => { tip.hidden = true; } })); });
-    const last = points[points.length - 1]; if (last) s.append(text(Math.min(W - R - 16, Math.max(L + 18, x(last.x))), y(last.kg) - 12, num(last.kg, 1), { 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: css('ink'), stroke: css('panel'), 'stroke-width': 4, 'paint-order': 'stroke' }));
+    const last = points[points.length - 1]; if (last) { // beside a planned line the number goes where that line isn't
+      const next = way.findIndex(p => p.x > last.x), i = Math.max(1, next < 0 ? way.length - 1 : next), p = way[i - 1], q = way[i], at = way.length ? p.kg + (q.kg - p.kg) * Math.min(1, Math.max(0, (last.x - p.x) / Math.max(1, q.x - p.x))) : 0, under = way.length && last.kg < at - .05 && y(last.kg) + 26 < H - B, side = way.length && !under && x(last.x) + 52 < W - R;
+      s.append(text(side ? x(last.x) + 9 : Math.min(W - R - 16, Math.max(L + 18, x(last.x))), y(last.kg) + (under ? 23 : side ? -7 : -12), num(last.kg, 1), { 'text-anchor': side ? 'start' : 'middle', 'font-size': 15, 'font-weight': 700, fill: css('ink'), stroke: css('panel'), 'stroke-width': 4, 'paint-order': 'stroke' }));
+    }
     put(host, s, tip);
   };
   box.append(host); const ro = new ResizeObserver(draw); ro.observe(box); draw(); return () => ro.disconnect();

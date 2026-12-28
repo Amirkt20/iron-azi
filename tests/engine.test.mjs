@@ -13,6 +13,36 @@ test('weight-loss plan stays within safe bounds for many bodies', () => {
     assert.ok(r.goal >= Math.min(E.FLOOR[sex], r.limit), `goal ${r.goal} under floor`); assert.ok(r.weekly <= 0.95, `weekly ${r.weekly}`); assert.ok(r.minutes >= 15 && r.minutes <= 60); assert.ok(r.bmi >= E.minBmi(p)); assert.ok(r.goal <= r.limit);
   }
 });
+/* a goal weight by a date */
+const T0 = '2026-12-28', goal = (p, kg, n, x = {}) => ({ ...p, goal: 'lose', on: T0, aim: { kg, by: E.addDays(T0, n), from: p.kg, since: T0 }, ...x }), eatFor = (p, kcal, n) => { let kg = p.kg; for (let i = 0; i < n; i++) kg -= (E.maintenance({ ...p, kg }) - kcal) / E.KCAL_PER_KG; return kg; };
+const people = []; for (const sex of ['f', 'm']) for (const age of [18, 40, 70]) for (const cm of [150, 165, 185]) for (const kg of [55, 75, 100, 150]) for (const level of ['sit', 'light', 'heavy']) people.push({ sex, age, cm, kg, level, pace: 'mid' });
+test('the daily maximum leads to the goal weight on the chosen date', () => {
+  let on = 0, fast = 0;
+  for (const p of people) for (const cut of [.04, .12, .25]) for (const n of [21, 90, 240, 700]) {
+    const to = Math.round(p.kg * (1 - cut) * 10) / 10, base = E.plan(p); if (base.mode !== 'lose' || to < base.minKg) continue; let q = goal(p, to, n), r = E.plan(q), days = n;
+    if (r.road.state === 'fast') { fast++; assert.ok(r.road.end > to && r.road.end < p.kg, 'still on the way by then'); if (!r.road.eta) { assert.ok(r.road.flat >= to); continue; } days = E.daysBetween(T0, r.road.eta); assert.ok(days > n); q = goal(p, to, days); r = E.plan(q); } else on++;
+    assert.equal(r.road.state, 'on', 'the date it suggests works'); assert.ok(r.goal >= Math.min(r.floor, r.limit) && r.goal <= r.limit); assert.ok(r.weekly <= Math.max(.011 * p.kg, .1), `${r.weekly} kg a week at ${p.kg}`); assert.ok(r.minutes >= 15 && r.minutes <= 60 && r.need <= r.exKcal);
+    const end = eatFor(p, r.goal - r.need, days); assert.ok(end < to + .2, `${end} instead of ${to}`); assert.ok(end > to - .9, `far too low: ${end} instead of ${to}`);
+  }
+  assert.ok(on > 200 && fast > 100, `${on} ${fast}`);
+});
+test('needs that fall with the weight are part of the goal number', () => { const p = { sex: 'm', age: 30, kg: 110, cm: 180, level: 'light' }, r = E.plan(goal(p, 90, 300)); assert.ok(r.goal < r.limit - 20 * E.KCAL_PER_KG / 300 - 80, 'lower than plain division would say'); });
+test('the number holds still between two weigh-ins and follows the scale after one', () => {
+  const p = { sex: 'm', age: 30, kg: 95, cm: 180, level: 'light' }, at = (days, on) => { const q = goal(p, 85, 150), t = E.track(q.aim, days, on); return E.plan({ ...q, kg: t.kg, track: t, on }); }, day = (n, w) => [E.addDays(T0, n), { w }], first = at([], T0).goal;
+  assert.equal(at([], E.addDays(T0, 25)).goal, first); assert.ok(at([day(28, 94.5)], E.addDays(T0, 28)).goal < first - 20, 'behind plan: a little less'); assert.ok(at([day(28, 91)], E.addDays(T0, 28)).goal > first + 20, 'ahead of plan: a little more');
+  const t = E.track(goal(p, 85, 150).aim, [day(-3, 99), day(10, 94), day(12, 95.2), day(14, 93.8), day(30, 90)], E.addDays(T0, 20)); assert.equal(t.at, E.addDays(T0, 14)); near(t.kg, 94.333, .001);
+});
+test('goal reached, date passed, and people who get no goal', () => {
+  const r = E.plan(goal({ ...w, kg: 72 }, 72, 30)); assert.deepEqual([r.mode, r.goal, r.road.state], ['keep', r.limit, 'done']); const l = E.plan(goal(w, 72, -1)); assert.deepEqual([l.mode, l.goal, l.road.state], ['lose', E.plan(w).goal, 'late']);
+  for (const [x, mode] of [[{ age: 15 }, 'teen'], [{ care: true }, 'care'], [{ goal: 'keep' }, 'keep'], [{ kg: 47, cm: 170 }, 'under']]) { const q = E.plan({ ...goal(w, 44, 90), ...x }); assert.equal(q.mode, mode); assert.equal(q.goal, q.limit); assert.equal(q.road, undefined); }
+  const low = E.plan(goal(w, 40, 900)); assert.equal(low.road, undefined, 'never below the healthy range'); assert.equal(low.goal, E.plan(w).goal);
+});
+test('training is counted once: on top of the maximum, except the part the plan needs', () => {
+  const a = E.plan(w), t = E.day({ meals: { a: { kcal: E.allow(a, 300) } }, acts: { b: { kcal: 300 } } }, a.limit); assert.equal(E.allow(a, 300), a.goal + 300); near(-t.kg * 7, a.weekly, 1e-9);
+  const small = { sex: 'f', age: 60, kg: 65, cm: 155, level: 'sit', pace: 'mid' }, b = E.plan(small), d = E.day({ meals: { a: { kcal: E.allow(b, 250) } }, acts: { b: { kcal: 250 } } }, b.limit); assert.equal(b.goal, b.floor); assert.ok(b.need > 0); assert.equal(E.allow(b, b.need), b.goal); near(-d.kg * 7, b.weekly, 1e-9);
+});
+test('the plan someone started with is a line from the first weight to the goal', () => { const q = goal({ sex: 'm', age: 30, kg: 95, cm: 180, level: 'light' }, 85, 150); near(E.planned(q, T0), 95, .001); near(E.planned(q, q.aim.by), 85, .001); const m = E.planned(q, E.addDays(T0, 75)); assert.ok(m < 90 && m > 89, 'faster at first'); });
+test('the coach talks about the goal', () => { const r = E.plan(goal(w, 75, 200)), t = E.day({ meals: { a: { kcal: 900 }, b: { kcal: r.goal - 950 } }, closed: true }, r.limit); assert.match(closing({ name: 'S', t, plan: r, to: '75 kg by 16 July' }).text, /get you to 75 kg by 16 July/); assert.match(closing({ name: 'S', t: { ...t, eat: 1100 }, plan: r, to: '75 kg by 16 July' }).text, /never have to go under 1,200/, 'eating less than the safe minimum is never praised'); assert.ok(Array.from({ length: 12 }, (_, seed) => today({ name: 'S', t: E.day({}, r.limit), plan: r, hour: 9, to: '75 kg by 16 July', seed }).text).some(x => x.includes('75 kg by 16 July'))); });
 test('no weight-loss goal for minors, pregnancy or low weight', () => { assert.equal(E.plan({ ...w, age: 15 }).mode, 'teen'); assert.equal(E.plan({ ...w, care: true }).mode, 'care'); assert.equal(E.plan({ ...w, kg: 45, cm: 170 }).mode, 'under'); assert.equal(E.plan({ ...w, kg: 55, cm: 165 }).mode, 'keep'); });
 test('a day adds up and turns into body weight', () => { const d = E.day({ meals: { a: { kcal: 900 }, b: { kcal: 700 } }, acts: { c: { kcal: 300, min: 40 } }, limit: 2000 }, 1); assert.deepEqual([d.eat, d.burn, d.net, d.diff, d.minutes], [1600, 300, 700, -400, 40]); near(d.kg, -700 / 7700, 1e-9); });
 test('empty and half-filled days never count as weight loss', () => { const r = E.range([{ date: '1' }, { date: '2', meals: { a: { kcal: 300 } } }, { date: '3', meals: { a: { kcal: 1500 } } }, { date: '4', meals: { a: { kcal: 700 } }, closed: true }], 2000); assert.equal(r.counted, 2); assert.equal(r.skipped, 1); near(r.kg, -(500 + 1300) / 7700, 1e-9); });

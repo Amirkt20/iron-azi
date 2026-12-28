@@ -53,6 +53,11 @@ test('bad input is refused, not stored', async () => {
   assert.equal((await p.patch(`/api/days/${day}`, { meals: { a: { name: 'x'.repeat(70000) } } })).status, 413); assert.deepEqual((await p.get('/api/days')).body.days, []);
   let last; for (let i = 0; i < 9 && last !== 413; i++) last = (await p.patch(`/api/days/${day}`, { meals: Object.fromEntries(Array.from({ length: 78 }, (_, k) => [`z${i}_${k}`, { name: 'é'.repeat(118) }])) })).status; assert.equal(last, 413, 'one day cannot grow without end');
 });
+test('a goal weight with its date travels too', async () => {
+  const p = await join(a.url), twin = person(b.url); twin.jar = p.jar; const aim = { kg: 72, by: '2027-04-01', from: 80.2, since: '2026-12-28', kg0: 82, day0: '2026-11-01' };
+  assert.equal((await p.put('/api/profile', { ...ME, aim })).status, 200); assert.deepEqual((await twin.get('/api/me')).body.profile.aim, aim);
+  for (const x of [{ ...aim, kg: 'x' }, { ...aim, by: 'soon' }, { ...aim, kg: 2 }, { kg: 72, by: '2027-04-01' }, { ...aim, more: 1 }, 72]) assert.equal((await p.put('/api/profile', { ...ME, aim: x })).status, 400, JSON.stringify(x)); await p.put('/api/profile', ME); assert.equal((await twin.get('/api/me')).body.profile.aim, undefined);
+});
 test('the coach a person designed travels with them', async () => {
   const { PRESETS, fix } = await import('../../web/js/coach/look.js'), p = await join(a.url), twin = person(b.url); twin.jar = p.jar;
   for (const c of PRESETS) { assert.equal((await p.put('/api/profile', { ...ME, coach: c })).status, 200, c.name); assert.deepEqual(fix((await twin.get('/api/me')).body.profile.coach), c); }

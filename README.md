@@ -7,15 +7,16 @@ A home-gym fitness app with a calorie counter and a 3D coach you design yourself
 ![Today: calories on the bar, with the coach](docs/today.jpg)
 
 - **Log food your way.** Type "three Subway sandwiches", pick from 7,600 foods, or photograph the plate.
-- **See where you stand.** Every day, week and month against your own limit, with the estimated change in weight.
+- **Set a goal weight and a date.** The app tells you the most you can eat in a day to be there on time, and checks that number again whenever you step on the scale. If the date is too soon to be safe, it says so and gives the earliest one that isn't.
+- **See where you stand.** Every day, week and month against your own limit, with the estimated change in weight and the whole way to your goal.
 - **Train at home.** 41 bodyweight and dumbbell moves, each shown by your coach, with the muscles it works and what it burns for you. Guided sessions keep the time.
 - **Build your coach.** Woman or man, young or old, 21 hairstyles, beards, glasses, clothes and a name. The coach does every move live in 3D.
 - **Works offline** and installs on a phone or a laptop.
 - **Runs anywhere.** As a plain website for one person, or as a system that scales on Kubernetes for many.
 
-| Your day | Every move, live | Your month |
-|---|---|---|
-| ![Today on a phone](docs/phone-today.jpg) | ![A reverse lunge by the coach](docs/phone-train.jpg) | ![Progress by month](docs/phone-progress.jpg) |
+| Your day | A goal with a date | Every move, live | Your month |
+|---|---|---|---|
+| ![Today on a phone](docs/phone-today.jpg) | ![The most to eat in a day to reach 68 kg on time](docs/phone-goal.jpg) | ![A reverse lunge by the coach](docs/phone-train.jpg) | ![Progress by month](docs/phone-progress.jpg) |
 
 ![Designing a coach](docs/coach.jpg)
 
@@ -188,5 +189,6 @@ The CI workflow also builds the container images, starts the whole system and si
 ## Good to know
 
 - Calorie numbers are estimates. The limit uses the Mifflin-St Jeor formula (Schofield under 18), exercise uses the 2024 Compendium of Physical Activities minus resting energy, and 7,700 kcal is counted as one kilo of body fat.
-- Goals never go below 1,200 kcal for women and 1,500 for men, and there are no weight-loss goals for minors, during pregnancy or at a low weight. It does not replace a doctor.
+- With a goal weight and a date, the daily maximum is the amount that leads there exactly when a lighter body also needs less (the idea behind the NIH Body Weight Planner, in its simplest form). Food you earn by training comes on top.
+- The plan never asks for more than about 1% of body weight a week, or two thirds of that at a healthy weight and from 65. It never goes below 1,200 kcal for women and 1,500 for men, and there are no weight-loss goals for minors, during pregnancy or at a low weight. It does not replace a doctor.
 - Fonts, food data and the 3D library have their own licences: see `web/licenses/`.

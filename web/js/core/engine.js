@@ -1,6 +1,7 @@
 // The arithmetic. Pure functions, no DOM: the browser, the API server and the tests all import this file.
 // Sources: Mifflin-St Jeor 1990 (resting energy), Schofield 1985 (under 18), 2024 Adult Compendium of Physical
-// Activities (MET values), 7,700 kcal per kg of body fat, NIH/CDC advice on safe pace.
+// Activities (MET values), 7,700 kcal per kg of body fat, NIH and CDC advice on a safe pace (0.5 to 0.9 kg a week).
+// Needs that fall with the weight: the idea behind the NIH Body Weight Planner (Hall 2011), in its simplest form.
 
 export const KCAL_PER_KG = 7700;
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -35,20 +36,61 @@ export function netPerMin(met, p) { return Math.max(0, met * p.kg - maintenance(
 export const FLOOR = { f: 1200, m: 1500 }; // never suggest eating below this
 export const minBmi = p => (p.age >= 65 ? 23 : 20); // no weight-loss goal below this body mass index
 
-/** What the app may promise this person, and the numbers behind it. */
+/** The biggest daily gap this app plans: about 1% of body weight a week, two thirds of that at a healthy weight and from 65,
+    and never more than 1,000 kcal or 35% of the limit. */
+export const maxGap = p => Math.min(1000, p.kg * .01 * KCAL_PER_KG / 7 * (bmi(p) < 25 || p.age >= 65 ? 2 / 3 : 1), maintenance(p) * .35);
+/** The least to eat a day on the way down to `kg`. The stretch inside the healthy range counts from the start, so a plan that is fine today doesn't turn too fast halfway. */
+const least = (p, kg) => { const at = w => maintenance({ ...p, kg: w }) - maxGap({ ...p, kg: w }), edge = 24.999 * (p.cm / 100) ** 2; return Math.max(at(p.kg), kg < edge && p.kg > edge ? at(edge) : 0); };
+
+/* A lighter body needs less, so on the same food the loss slows down. With f = the daily-life factor and k = the part of
+   resting energy that doesn't depend on weight, dw/dt = (kcal - f(10w + k)) / 7700, which can be solved exactly. */
+const body = p => { const f = levelF(p.level); return { f, k: bmr(p) - 10 * p.kg, a: 10 * f / KCAL_PER_KG }; };
+const settle = (b, kcal) => (kcal / b.f - b.k) / 10; // the weight at which this much food would hold you
+/** Weight after n days of eating this much a day. */
+export const weightAfter = (p, kcal, n) => { const b = body(p), w = settle(b, kcal); return w + (p.kg - w) * Math.exp(-b.a * n); };
+/** The most someone can eat a day and still weigh `kg` after n days. */
+export const kcalFor = (p, kg, n) => { const b = body(p), e = Math.exp(-b.a * n); return b.f * (10 * (kg - p.kg * e) / (1 - e) + b.k); };
+/** Days until someone weighs `kg` on this much food a day. */
+export const daysTo = (p, kg, kcal) => { const b = body(p), w = settle(b, kcal); return w >= kg ? Infinity : Math.log((p.kg - w) / (kg - w)) / b.a; };
+
+/** The weight a goal is planned from: the average of the last week on the scale, because water alone can move one morning by a kilo. */
+export function track(aim, days, on) {
+  const w = [...days].filter(([d, v]) => v?.w && d >= aim.since && d <= on).sort(([x], [y]) => (x < y ? -1 : 1)); if (!w.length) return { kg: aim.from, at: aim.since };
+  const at = w[w.length - 1][0], near = w.filter(([d]) => daysBetween(d, at) < 7); return { kg: near.reduce((s, [, v]) => s + v.w, 0) / near.length, at };
+}
+
+/** What the app may promise this person, and the numbers behind it.
+    `goal` is the most to eat on a day without training. What training burns may be eaten on top (see `allow`), except for `need`:
+    when the goal is already at the safe lower limit, that part of the gap has to come from training.
+    A goal weight with a date (p.aim: kg, by, from, since) decides the numbers; without one the chosen pace does. */
 export function plan(p) {
-  const limit = round(maintenance(p), 10), b = bmi(p), out = { bmr: round(bmr(p), 10), limit, bmi: b, floor: FLOOR[p.sex] || 1200 };
-  const mode = p.age < 18 ? 'teen' : p.care ? 'care' : b < 18.5 ? 'under' : b < minBmi(p) + 1 || p.goal === 'keep' ? 'keep' : 'lose';
-  out.mode = mode; out.minKg = round(minBmi(p) * (p.cm / 100) ** 2, .1);
-  const met = 4.5; // a mixed home circuit, rests included
-  const perMin = netPerMin(met, p);
-  if (mode !== 'lose') return { ...out, deficit: 0, goal: limit, exKcal: 0, minutes: mode === 'teen' ? 60 : mode === 'under' || mode === 'care' ? 20 : 25, start: 15, weekly: 0, perMin };
-  let d = (PACES.find(x => x.id === p.pace) || PACES[1]).d;
-  if (b < 25) d = Math.min(d, 300); // near a healthy weight: gentle only
-  d = Math.min(d, limit * .25);
-  const byBurn = clamp(d * .4, 100, 260), goal = Math.max(out.floor, round(limit - (d - byBurn), 10));
-  const minutes = clamp(round(byBurn / perMin, 5), 15, 60), exKcal = Math.round(minutes * perMin), total = limit - goal + exKcal;
-  return { ...out, deficit: total, goal: Math.min(goal, limit), exKcal, minutes, start: Math.max(10, round(minutes * .5, 5)), weekly: total * 7 / KCAL_PER_KG, perMin };
+  const limit = round(maintenance(p), 10), b = bmi(p), out = { bmr: round(bmr(p), 10), limit, bmi: b, floor: FLOOR[p.sex] || 1200 }; out.minKg = Math.round(minBmi(p) * (p.cm / 100) ** 2 * 10) / 10;
+  const aim = p.aim && p.goal !== 'keep' && p.aim.kg >= out.minKg - .06 ? p.aim : null, on = p.on || iso(), t = aim && (p.track || { kg: p.kg, at: on }), q = aim && { ...p, kg: t.kg };
+  const mode = p.age < 18 ? 'teen' : p.care ? 'care' : b < 18.5 ? 'under' : p.goal === 'keep' || (!aim && b < minBmi(p) + 1) ? 'keep' : 'lose', perMin = netPerMin(4.5, p); // 4.5 MET: a mixed home circuit, rests included
+  const hold = { ...out, mode, need: 0, deficit: 0, goal: limit, exKcal: 0, minutes: mode === 'teen' ? 60 : mode === 'under' || mode === 'care' ? 20 : 25, start: 15, weekly: 0, perMin };
+  if (mode !== 'lose') return hold;
+  /** Splits a daily gap: as much as possible by eating less, and what the safe lower limit doesn't allow by training. */
+  const split = (gap, to10 = Math.floor) => {
+    const goal = Math.min(limit, Math.max(out.floor, to10((limit - gap) / 10) * 10)), rest = goal > out.floor ? 0 : round(Math.max(0, gap - (limit - goal)), 5), byBurn = Math.max(rest, clamp(gap * .4, 100, 260));
+    const minutes = clamp(rest ? Math.ceil(byBurn / perMin / 5) * 5 : round(byBurn / perMin, 5), 15, 60), exKcal = Math.round(minutes * perMin), need = Math.min(rest, exKcal), deficit = limit - goal + need;
+    return { ...out, mode, goal, need, deficit, minutes, exKcal, start: Math.max(10, round(minutes * .5, 5)), weekly: deficit * 7 / KCAL_PER_KG, perMin };
+  };
+  const most = Math.max(0, limit - out.floor) + 60 * perMin, pace = () => split(Math.min((PACES.find(x => x.id === p.pace) || PACES[1]).d, b < 25 ? 300 : 9999, limit * .25, most));
+  if (!aim) return pace();
+  const left = Math.max(0, t.kg - aim.kg), days = daysBetween(on, aim.by), n = daysBetween(t.at, aim.by), road = { ...aim, now: t.kg, at: t.at, left, days };
+  if (left < .05) return { ...hold, mode: 'keep', road: { ...road, state: 'done' } };
+  if (days < 1) return { ...pace(), road: { ...road, state: 'late' } };
+  const want = limit - kcalFor(q, aim.kg, n), top = Math.min(limit - least(q, aim.kg), Math.max(0, limit - out.floor) + 60 * netPerMin(4.5, { ...p, kg: aim.kg })); if (want <= top + 20) return { ...split(want), road: { ...road, state: 'on' } };
+  const kcal = limit - top, d = daysTo(q, aim.kg, kcal), eta = Number.isFinite(d) ? addDays(t.at, Math.ceil(d) + 1) : null, slack = Math.min(3, daysBetween(aim.since, aim.by) * .04); // a rounded weigh-in in the last week isn't worth a warning
+  if (eta && daysBetween(aim.by, eta) <= slack) return { ...split(top, Math.ceil), road: { ...road, state: 'on' } };
+  return { ...split(top, Math.ceil), road: { ...road, state: 'fast', end: weightAfter(q, kcal, n), eta, flat: settle(body(q), kcal) } }; // too fast: the lowest safe number, where that leads, and where it would level off
+}
+/** The most to eat on a day with this much training. */
+export const allow = (plan, burn = 0) => plan.goal + Math.max(0, burn - (plan.need || 0));
+/** Where the plan someone started with puts them on a day. */
+export function planned(p, date) {
+  const a = p.aim, q = { ...p, kg: a.from, on: a.since, track: null }, s = plan(q), eat = s.road?.state === 'fast' ? s.goal - s.need : kcalFor(q, a.kg, Math.max(1, daysBetween(a.since, a.by)));
+  return a.from <= a.kg ? a.kg : Math.max(a.kg, weightAfter(q, eat, Math.max(0, daysBetween(a.since, date))));
 }
 
 /* ---------- a day ---------- */
@@ -69,6 +111,7 @@ export function range(days, limit) {
 /* ---------- dates: local calendar days as YYYY-MM-DD ---------- */
 export const iso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+export const daysBetween = (a, b) => Math.round((fromIso(b) - fromIso(a)) / 864e5); // noon to noon, so a clock change doesn't matter
 export const addDays = (s, n) => { const d = fromIso(s); d.setDate(d.getDate() + n); return iso(d); };
 export function weekOf(s, first = 6) { const d = fromIso(s), back = (d.getDay() - first + 7) % 7, a = addDays(s, -back); return Array.from({ length: 7 }, (_, i) => addDays(a, i)); }
 const faDay = new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' });

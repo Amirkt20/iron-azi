@@ -4,6 +4,7 @@ import { SLOTS } from '../core/say.js';
 import { mealName } from '../core/names.js';
 import { columns, weightLine } from '../chart.js';
 import { barbell, weigh } from './today.js';
+import { goalPanel } from './goal.js';
 
 export function chartView(app) {
   const { S } = app, root = el('div'), body = el('div', { style: { display: 'grid', gap: '20px' } }), C = (S.draft.chart ||= { mode: 'week', at: E.iso() }); let stops = [];
@@ -19,7 +20,7 @@ export function chartView(app) {
     const over = r.days.some(d => d.logged && d.eat > d.limit), days = n => `${num(n)} ${n === 1 ? 'day' : 'days'}`;
     put(body, pager, el('h2.finding', { text: finding }), el('div.score', {}, cell(num(r.eat), 'kcal eaten'), cell(num(r.avg), 'kcal a day on average'), teen ? cell(num(r.minutes), 'minutes trained') : cell(r.counted ? kg(r.kg) : '–', !r.counted ? 'effect on weight' : r.kg <= 0 ? 'lighter, estimated' : 'heavier, estimated')),
       el('div.panel', {}, el('div.legend', { style: { 'margin-bottom': '10px' } }, el('span', {}, el('i.dot', { style: { background: 'var(--cblue)' } }), 'Up to your limit'), over ? el('span', {}, el('i.dot', { style: { background: 'var(--cred)' } }), 'Over your limit') : null, el('span', {}, el('i.dash', { style: { color: 'var(--chalk)' } }), 'Limit: your weight holds')), chartBox),
-      el('p.mut', { text: r.counted ? `Counted from ${days(r.counted)}. Your limits for those days add up to ${num(r.limit)} kcal, and training burned ${num(r.burn)} kcal.` : 'Every day you log your food becomes a column here.' }), r.skipped ? el('p.note', { text: `Faded columns are unfinished days. ${days(r.skipped)} had less than half your limit logged, so ${r.skipped === 1 ? 'it is' : 'they are'} left out of the weight estimate. If that really was everything, tap “Finish the day” on that day.` }) : null, teen ? null : weightBox(ids, r), table(r));
+      el('p.mut', { text: r.counted ? `Counted from ${days(r.counted)}. Your limits for those days add up to ${num(r.limit)} kcal, and training burned ${num(r.burn)} kcal.` : 'Every day you log your food becomes a column here.' }), r.skipped ? el('p.note', { text: `Faded columns are unfinished days. ${days(r.skipped)} had less than half your limit logged, so ${r.skipped === 1 ? 'it is' : 'they are'} left out of the weight estimate. If that really was everything, tap “Finish the day” on that day.` }) : null, teen ? null : goalPanel(app, stops), teen ? null : weightBox(ids, r), table(r));
     stops.push(columns(chartBox, rows, { onpick: x => { C.mode = 'day'; C.at = x.id; seg(); update(); } }));
   }
   function drawDay(pager, d, plan, teen) {

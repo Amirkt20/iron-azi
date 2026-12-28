@@ -9,7 +9,7 @@ SEED = '''(coach) => {
   const meal = (slot, name, food, qty, unit, g, kcal, p, c, f) => ({ id: 'm' + (++k), at: Date.now() + k, slot, name, food, qty, unit, g, kcal, p, c, f }), act = (name, id, min, kcal, x = {}) => ({ id: 'a' + (++k), at: Date.now() + k, name, act: id, min, kcal, ...x }), M = a => Object.fromEntries(a.map(x => [x.id, x])), days = {};
   for (let i = -41; i < 0; i++) { const s = ((i * 37) % 11 + 11) % 11, base = 1420 + s * 52 + (i % 7 === 0 ? 560 : 0) + (i % 9 === 0 ? 240 : 0); days[day(i)] = { date: day(i), limit: L, closed: true, meals: M([meal('b', 'Oatmeal', 'oatmeal', 1, 'bowl', 250, Math.round(base * .2), 11, 40, 7), meal('l', 'Ghormeh sabzi with rice', 'chelogh', 1, 'plate', 500, Math.round(base * .42), 30, 78, 26), meal('d', 'Salmon with vegetables', 'salmon', 1, 'fillet', 220, Math.round(base * .3), 34, 18, 20), meal('s', 'Apple', 'apple', 1, 'piece', 150, Math.round(base * .08), 0, 20, 0)]), acts: i % 3 ? M([act('Guided workout', 'workout', 25 + s, 118 + s * 9)]) : {}, ...(i % 6 === 0 ? { w: Math.round((74.1 - i * .052 + (i % 4) * .08) * 10) / 10 } : {}) }; }
   days[day(0)] = { date: day(0), limit: L, meals: M([meal('b', 'Oatmeal', 'oatmeal', 1, 'bowl', 250, 268, 11, 42, 7), meal('b', 'Banana', 'banana', 1, 'piece', 120, 107, 1, 24, 0), meal('l', 'Ghormeh sabzi with rice', 'chelogh', 1, 'plate', 480, 615, 28, 72, 24), meal('s', 'Greek yogurt', 'yogurtgreek', 1, 'cup', 170, 165, 15, 7, 8)]), acts: M([act('Guided workout', 'workout', 30, 162), act('Walking', 'walk', 35, 96, { steps: 3900 })]) };
-  const p = { id: 'demo1', type: 'person', name: 'Sara', sex: 'f', born: new Date().getFullYear() - 31, cm: 168, kg: 74.1, level: 'light', pace: 'mid', goal: 'lose', care: false, color: 0, cal: 'g', week: 1, made: 1, ...(coach ? { coach } : {}) };
+  const p = { id: 'demo1', type: 'person', name: 'Sara', sex: 'f', born: new Date().getFullYear() - 31, cm: 168, kg: 74.1, level: 'light', pace: 'mid', goal: 'lose', care: false, color: 0, cal: 'g', week: 1, made: 1, aim: { kg: 68, by: day(100), from: 76.3, since: day(-42) }, ...(coach ? { coach } : {}) };
   localStorage.setItem('azizjoon-v1', JSON.stringify({ people: { demo1: p }, days: { demo1: days }, foods: { demo1: {} } })); sessionStorage.setItem('aziz-me', 'demo1');
 }'''
 only = set(sys.argv[1:])
@@ -17,13 +17,14 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'])
     def shot(name, page, w, h, coach=None, wait='.pic.live', then=None, dpr=2, ms=1500):
         if only and name not in only: return
-        c = b.new_context(viewport=dict(width=w, height=h), device_scale_factor=dpr, has_touch=w < 700, is_mobile=w < 700); g = c.new_page(); g.goto(URL); g.evaluate(SEED, coach); g.goto('about:blank'); g.goto(URL + '#' + page); g.wait_for_selector(wait, timeout=90000)
+        c = b.new_context(viewport=dict(width=w, height=h), device_scale_factor=dpr, has_touch=w < 700, is_mobile=w < 700, locale='en-GB'); g = c.new_page(); g.goto(URL); g.evaluate(SEED, coach); g.goto('about:blank'); g.goto(URL + '#' + page); g.wait_for_selector(wait, timeout=90000)
         if then: then(g)
         g.wait_for_timeout(ms); g.screenshot(path=f'{OUT}/{name}.jpg', type='jpeg', quality=84); c.close(); print(name, os.path.getsize(f'{OUT}/{name}.jpg') // 1024, 'KB')
     tab = lambda t: lambda g: (g.wait_for_timeout(600), g.click(f'.tabs button:has-text("{t}")'), g.wait_for_timeout(1500))
     shot('today', 'today', 1280, 800, dpr=1.5)
     shot('coach', 'coach', 1280, 800, KIAN, '.mirror.on', tab('Hair'), dpr=1.5)
     shot('phone-today', 'today', 390, 844, MAYA)
+    shot('phone-goal', 'today', 390, 844, MAYA, then=lambda g: (g.click('.aim'), g.wait_for_timeout(500)))
     shot('phone-train', 'move-lunge', 390, 844, KIAN, '.film canvas')
     shot('phone-progress', 'progress', 390, 844, MAYA, 'svg', lambda g: (g.wait_for_timeout(500), g.get_by_role('button', name='Month').click(), g.wait_for_timeout(500), g.evaluate("scrollTo(0, document.querySelector('.finding').getBoundingClientRect().top - 84)")))
     if not only or 'share' in only: # what messengers show under a link to the page
