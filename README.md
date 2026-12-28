@@ -4,6 +4,8 @@
 
 A home-gym fitness app with a calorie counter and a 3D coach you design yourself.
 
+**[Open the app](https://amirkt20.github.io/iron-azi/)**: no account needed, and your diary stays on your own device.
+
 ![Today: calories on the bar, with the coach](docs/today.jpg)
 
 - **Log food your way.** Type "three Subway sandwiches", pick from 7,600 foods, or photograph the plate.
