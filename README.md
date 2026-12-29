@@ -193,4 +193,7 @@ The CI workflow also builds the container images, starts the whole system and si
 - Calorie numbers are estimates. The limit uses the Mifflin-St Jeor formula (Schofield under 18), exercise uses the 2024 Compendium of Physical Activities minus resting energy, and 7,700 kcal is counted as one kilo of body fat.
 - With a goal weight and a date, the daily maximum is the amount that leads there exactly when a lighter body also needs less (the idea behind the NIH Body Weight Planner, in its simplest form). Food you earn by training comes on top.
 - The plan never asks for more than about 1% of body weight a week, or two thirds of that at a healthy weight and from 65. It never goes below 1,200 kcal for women and 1,500 for men, and there are no weight-loss goals for minors, during pregnancy or at a low weight. It does not replace a doctor.
-- Fonts, food data and the 3D library have their own licences: see `web/licenses/`.
+
+## Licence
+
+The code, the coach, the films and the pictures are free to use under the [MIT licence](LICENSE). Fonts, food data and the 3D library are other people's work, with their own licences: see `web/licenses/`.
